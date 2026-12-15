@@ -69,8 +69,8 @@ const TYPES = () => [
     b: ['Compras en la tienda en línea o con un enlace', 'Eliges cuántas cuotas y qué día', 'El comercio entrega cuando el plan lo indica'],
     c: ['Defines cuántas cuotas ofreces por producto', 'Entregas cuando el plan lo indica', 'Ves en tu panel cuándo está completo']},
   {k: 'servicio', ic: 'briefcase', t: 'Servicios', ex: 'Cursos, salud, talleres, viajes', m: ['paid', 'paid', 'paid'], mt: '3 de 3 · completo', mv: '$312.00',
-    b: ['Pagas un curso o tratamiento por partes', 'Las fechas se ajustan al inicio del servicio', 'Ves cuánto llevas en cada momento'],
-    c: ['Matrículas, tratamientos y paquetes por partes', 'Fechas que se acomodan al inicio del servicio', 'Sin perseguir pagos a tus alumnos o pacientes']},
+    b: ['Pagas un curso o tratamiento por partes', 'Ves cada fecha de cobro antes de confirmar', 'Ves cuánto llevas en cada momento'],
+    c: ['Matrículas, tratamientos y paquetes por partes', 'Tú defines las cuotas y fechas de cada servicio', 'Sin perseguir pagos a tus alumnos o pacientes']},
   {k: 'suscripcion', ic: 'repeat', t: 'Suscripciones', ex: 'Gimnasios, membresías, clases mensuales', sub: true, mt: 'Próximo cobro 15 ene', mv: '$29.00 al mes',
     b: ['Se cobra solo, cada mes, el día que eliges', 'Pausas o cancelas cuando quieras', 'Sin cargo por servicio para ti'],
     c: ['Cobro mensual automático', 'Tus clientes pausan o cancelan desde su plan', 'Sin cargo extra para tus clientes']}
@@ -89,12 +89,12 @@ on('calc', form => {
   const NOTE = () => (mode === 'm' ? {
     evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según la fecha del evento. La última se cobra ${C.ultima} días antes. Si el plan no se completa, el boleto vuelve a tu inventario ${C.corte} días antes.`,
     producto: 'Entregas cuando el plan lo indica. Tu cliente puede adelantar cuotas o pagar el saldo.',
-    servicio: 'Las fechas del plan se acomodan al inicio del servicio.',
+    servicio: 'Tú defines las cuotas y fechas de cada servicio.',
     suscripcion: 'Se cobra cada mes. La tarifa aplica a cada cobro del mes.'
   } : {
     evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según cuántas semanas falten: la última se cobra ${C.ultima} días antes del evento, y tu boleto te llega al completar el plan.`,
     producto: 'El comercio entrega cuando el plan lo indica. Puedes adelantar cuotas o pagar el saldo cuando quieras.',
-    servicio: 'Las fechas del plan se acomodan al inicio del curso o del servicio.',
+    servicio: 'Ves todas las fechas de cobro antes de confirmar.',
     suscripcion: 'Las suscripciones no llevan cargo por servicio. Se cobran cada mes y las cancelas cuando quieras.'
   });
   const typeSeg = $('c-type'), nSeg = $('c-n');

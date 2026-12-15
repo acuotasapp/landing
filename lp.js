@@ -67,7 +67,7 @@ const TYPES = () => [
     b: ['Compras en la tienda en línea o con un enlace', 'Eliges cuántas cuotas y qué día', 'El comercio entrega cuando el plan lo indica'],
 },
   {k: 'servicio', ic: 'briefcase', t: 'Servicios', ex: 'Cursos, salud, talleres, viajes', m: ['paid', 'paid', 'paid'], mt: '3 de 3 · completo', mv: '$312.00',
-    b: ['Pagas un curso o tratamiento por partes', 'Las fechas se ajustan al inicio del servicio', 'Ves cuánto llevas en cada momento'],
+    b: ['Pagas un curso o tratamiento por partes', 'Ves cada fecha de cobro antes de confirmar', 'Ves cuánto llevas en cada momento'],
 },
   {k: 'suscripcion', ic: 'repeat', t: 'Suscripciones', ex: 'Gimnasios, membresías, clases mensuales', sub: true, mt: 'Próximo cobro 15 ene', mv: '$29.00 al mes',
     b: ['Se cobra solo, cada mes, el día que eliges', 'Pausas o cancelas cuando quieras', 'Sin cargo por servicio para ti'],
@@ -87,7 +87,7 @@ on('calc', form => {
   const NOTE = () => ({
     evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según cuántas semanas falten: la última se cobra ${C.ultima} días antes del evento, y tu boleto te llega al completar el plan.`,
     producto: 'El comercio entrega cuando el plan lo indica. Puedes adelantar cuotas o pagar el saldo cuando quieras.',
-    servicio: 'Las fechas del plan se acomodan al inicio del curso o del servicio.',
+    servicio: 'Ves todas las fechas de cobro antes de confirmar.',
     suscripcion: 'Las suscripciones no llevan cargo por servicio. Se cobran cada mes y las cancelas cuando quieras.'
   });
   const typeSeg = $('c-type'), nSeg = $('c-n');
