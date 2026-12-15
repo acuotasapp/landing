@@ -190,7 +190,7 @@ on('price-ex-m', e => { const pintar = () => { const P = 18000, fq = Math.round(
 const dots = s => `<span class="pdots" aria-hidden="true">${s.map(x => `<i class="${x}"></i>`).join('')}</span>`;
 on('panel-rows', e => e.innerHTML = [
   ['Ana Gómez', 'Noche de Salsa en Vivo · VIP', 'Evento', ['p', 'n', ''], 'Cuota 2 · 15 ene', '$62.40'],
-  ['Luis Herrera', 'Laptop 14 pulgadas', 'Producto', ['p', 'l', '', '', '', ''], 'Reintento · 17 dic', '$114.40'],
+  ['Luis Herrera', 'Laptop 14 pulgadas', 'Producto', ['p', 'p', 'l', '', '', ''], 'Cuota 3 · reintento 17 dic', '$114.40'],
   ['Marta Ríos', 'Curso de Inglés', 'Servicio', ['p', 'p', 'p'], 'Completo · cuota 3', '$104.00'],
   ['Pedro Sanjur', 'Gimnasio · Mensual', 'Suscripción', ['p', 'p', 'p', 'n'], 'Próximo · 15 ene', '$29.00']
 ].map(r => `<div class="prow"><span><b>${r[0]}</b>${r[1]}</span><span>${r[2]}</span><span>${dots(r[3])} ${r[4]}</span><span class="prow__amt">${r[5]}</span></div>`).join(''));

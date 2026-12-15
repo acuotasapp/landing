@@ -566,3 +566,4 @@ p,li,dd{text-wrap:pretty}
 @media (max-width:520px){.plan2__leg{grid-template-columns:repeat(2,auto)}}
 .plan2__leg li{display:flex;align-items:center;gap:6px;font:var(--text-body-sm);color:var(--ink-secondary)}
 .plan2__leg svg{width:28px;height:auto;flex:none}
+.fin__t p{color:#fff}
