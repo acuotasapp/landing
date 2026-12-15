@@ -52,7 +52,7 @@ on('hero-moods', e => e.innerHTML = moods(states(3, 1), '1 de 3 cuotas pagadas')
 on('legend', e => e.innerHTML = [['paid', 'Pagada', 'Ya se cobró'], ['next', 'Próxima', 'La que sigue'], ['late', 'Vencida', 'No pasó el cobro'], ['todo', 'Programada', 'Aún no toca']]
   .map(([s, t, d]) => e.classList.contains('plan2__leg') ? `<li>${mood(s)}<span>${t}</span></li>` : `<li>${mood(s)}<span><b>${t}</b>${d}</span></li>`).join(''));
 on('line-demo', e => e.innerHTML = [
-  ['Noche de Salsa en Vivo · VIP', '1 de 3 pagadas', states(3, 1)],
+  ['Noche de Salsa · VIP', '1 de 3 pagadas', states(3, 1)],
   ['Laptop 14 pulgadas', '2 de 6 · una vencida', states(6, 2, true)],
   ['Curso de Inglés', '3 de 3 · completo', ['paid', 'paid', 'paid']],
   ['Moto eléctrica', '3 de 6 pagadas', states(6, 3)]
@@ -166,7 +166,7 @@ on('price-ex-b', e => { const pintar = () => { const P = 18000, cg = Math.round(
 /* Panel de ejemplo */
 const dots = s => `<span class="pdots" aria-hidden="true">${s.map(x => `<i class="${x}"></i>`).join('')}</span>`;
 on('panel-rows', e => e.innerHTML = [
-  ['Ana Gómez', 'Noche de Salsa en Vivo · VIP', 'Evento', ['p', 'n', ''], 'Cuota 2 · 15 ene', '$62.40'],
+  ['Ana Gómez', 'Noche de Salsa · VIP', 'Evento', ['p', 'n', ''], 'Cuota 2 · 15 ene', '$62.40'],
   ['Luis Herrera', 'Laptop 14 pulgadas', 'Producto', ['p', 'l', '', '', '', ''], 'Reintento · 17 dic', '$114.40'],
   ['Marta Ríos', 'Curso de Inglés', 'Servicio', ['p', 'p', 'p'], 'Completo', '$312.00'],
   ['Pedro Sanjur', 'Gimnasio · Mensual', 'Suscripción', ['p', 'p', 'p', 'n'], 'Próximo · 15 ene', '$29.00']

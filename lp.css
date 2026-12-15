@@ -567,3 +567,12 @@ p,li,dd{text-wrap:pretty}
 .plan2__leg li{display:flex;align-items:center;gap:6px;font:var(--text-body-sm);color:var(--ink-secondary)}
 .plan2__leg svg{width:28px;height:auto;flex:none}
 .fin__t p{color:#fff}
+/* Mis planes: caritas del mismo tamaño en todos los planes, alineadas a la izquierda */
+.plan2 .line__demo{gap:16px;padding:20px 24px}
+.plan2 .line__demo .ac-moods{justify-content:flex-start}
+.plan2 .line__demo .ac-moods svg{flex:0 0 40px;width:40px;min-width:0}
+.plan2 .line__demo .ac-moods__link{flex:0 0 10px;min-width:0;margin:0 3px}
+.plan2 .ldrow__h{flex-wrap:nowrap}
+.plan2 .ldrow__h b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan2 .ldrow__h span{flex:none}
+@media (max-width:520px){.plan2 .line__demo{padding:18px}.plan2 .line__demo .ac-moods svg{flex-basis:34px;width:34px}.plan2 .line__demo .ac-moods__link{flex-basis:8px;margin:0 2px}.plan2__h{padding:16px 18px}.plan2__leg{padding:12px 18px}}
