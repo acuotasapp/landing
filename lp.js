@@ -55,7 +55,7 @@ on('line-demo', e => e.innerHTML = [
   ['Noche de Gala · Platea', '1 de 4 pagadas', states(4, 1)],
   ['Laptop 14 pulgadas', '2 de 6 · una vencida', states(6, 2, true)],
   ['Curso de Inglés', '3 de 3 · completo', ['paid', 'paid', 'paid']],
-  ['Moto eléctrica', '5 de 12 pagadas', states(12, 5)]
+  ['Moto eléctrica', '3 de 6 pagadas', states(6, 3)]
 ].map(([t, s, st]) => `<div class="ldrow"><div class="ldrow__h"><b>${t}</b><span>${s}</span></div>${moods(st, t + ': ' + s)}</div>`).join(''));
 
 /* Los cuatro tipos: mismo catálogo, distinto texto para comprador (b) y comercio (m). Función de C: se rehace al llegar las condiciones. */
@@ -170,10 +170,10 @@ const FAQ = () => ({
     ['¿Dónde encuentro aCuotas?', 'En las tiendas que muestran el botón PÁGALO al pagar, o en el enlace de plan que te manda el vendedor por WhatsApp o correo.'],
     ['¿Cuánto cuesta?', `Un cargo por servicio de cuotas del ${pc(C.cargo)} % del precio, repartido en partes iguales entre tus cuotas. Lo ves antes de confirmar. Las suscripciones no lo llevan.`],
     ['¿Cuándo recibo lo que compré?', 'Tu plan te lo dice antes de confirmar. Un boleto, por ejemplo, te llega al completar las cuotas.'],
-    ['¿Con qué puedo pagar?', 'Con tarjeta, cuenta de banco o Yappy. Puedes cambiar el medio desde tu plan.'],
+    ['¿Con qué puedo pagar?', 'Tus cuotas se cobran a tu tarjeta, y puedes cambiarla desde tu plan. Si quieres adelantar, abonas con tarjeta o con Yappy.'],
     ['¿Qué pasa si no se puede cobrar una cuota?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día. Si el plan no se completa, se te devuelve lo abonado al precio y solo se queda la parte del cargo ya cobrada.`],
-    ['¿Puedo pagar antes?', 'Sí. Puedes adelantar una cuota o pagar el saldo completo cuando quieras desde «Mis planes».'],
-    ['¿Cómo entro a ver mis planes?', 'Con tu correo. Te enviamos un código de 6 dígitos y entras a «Mis planes», sin contraseñas.']],
+    ['¿Puedo pagar antes?', 'Sí. Desde «Mis planes» pagas una cuota antes, abonas lo que quieras (con tarjeta o con Yappy) o pagas el saldo completo.'],
+    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos y entras a «Mis planes», sin contraseñas.']],
 });
 on('faq', e => {
   const k = e.dataset.who || 'b';
