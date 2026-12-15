@@ -2,7 +2,7 @@
 /* aCuotas · versión funcional. Los datos viven en la base compartida del Artifact (ver 15-data.js). */
 let TODAY = new Date(2026, 11, 14);
 const CARGO = 0.04, FEE = 0.03, ITBMS = 0.07, GRACIA = 7;
-/* Tarifa y cargo de cada comercio; los globales son el valor por omisión. El cargo (4 %) se reparte entre las cuotas; la tarifa (3 % más ITBMS) puede bajar por comercio, como el 2.5 % del piloto. */
+/* Tarifa y cargo de cada comercio; los globales son el valor por omisión. El cargo (4 %) se reparte entre las cuotas; la tarifa (3 % más ITBMS) puede bajar por comercio para algunos comercios. */
 const tasa = (name, k) => { const m = (S.merchants || []).find(x => x.name === name); return m && m[k] != null ? m[k] : (k === 'fee' ? FEE : CARGO); };
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIA = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -703,7 +703,7 @@ const AX = {
   'Evento pospuesto a una fecha anterior: el recálculo del calendario no está dibujado. El prototipo solo acepta fechas posteriores.',
   'Las reglas de pausa y cancelación de suscripciones son de ejemplo.',
   'Todos los textos legales son de ejemplo y esperan la opinión del abogado.',
-  'Los endpoints son una propuesta de nombres para conversar: Julián decide la forma final.']
+  'Los endpoints son una propuesta de nombres para conversar: el equipo de desarrollo decide la forma final.']
 };
 
 V['x-anexo'] = () => (location.replace('#x-galeria'), ''); V['x-anexo-interno'] = () => `<main class="ac-site u-wide"><div class="ac-pagehead"><div><h1>Anexo para desarrollo</h1><p>Lista de pantallas de este prototipo, con los datos que muestra cada una y los endpoints que necesitaría. Los nombres siguen la hoja de ruta del motor de cobro. Todo es propuesta para conversar.</p></div><a class="ac-btn ac-btn--secondary ac-btn--plain" href="#x-galeria">Ver la galería</a></div>
