@@ -525,3 +525,17 @@ p,li,dd{text-wrap:pretty}
 @media (min-width:900px){#tarifa .price--m{align-items:start}#tarifa .price--m ul{grid-column:1 / -1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}#tarifa .price--m .price__n{grid-row:auto}#tarifa .price--m .price__u{align-self:center;max-width:46ch}}
 .sol .ac-label{font:600 15px/20px var(--font-sans);text-transform:none;letter-spacing:0}
 .cs__pay li:not(.ok):not(.nx){color:var(--ink-secondary)}
+/* Un solo color de marca para todos los productos: los colores de estado (pagada, próxima, vencida) quedan reservados */
+.pr,.pr--evento,.pr--producto,.pr--servicio,.pr--suscripcion,.pr--abono,.pr--enlace{--pc:#0058c7;--pbg:var(--primary-subtle)}
+.prtabs li a{--pc:#0058c7!important}
+.cs__cal .cs-s,.cs__leg i.cs-s{background:var(--b);color:#fff}
+.cs__cal .cs-c{background:var(--primary-subtle);color:#0058c7}
+.cs__leg i.cs-c{background:var(--primary-subtle);border-color:#0058c7}
+.cs__pay li.ok{background:var(--primary-subtle);color:#0058c7}
+.ab__bar .x{background:#8a90b3}
+.ab__bar .cut{background:var(--surface-sunken,#f3f2ec);outline-color:#8a90b3}
+.pr--feat{margin-top:56px;padding-top:48px;border-top:1px solid var(--border)}
+.ab__bar .x{background:var(--y)}
+.cs__leg i.cs-c{outline-color:#0058c7}
+.ab__chip{background:var(--primary-subtle);color:#0058c7}
+.ab__row small b{color:#0058c7}
