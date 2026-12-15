@@ -54,7 +54,7 @@ on('hero-moods', e => e.innerHTML = moods(states(4, 2), '2 de 4 cuotas pagadas')
 on('legend', e => e.innerHTML = [['paid', 'Pagada', 'Ya se cobró'], ['next', 'Próxima', 'La que sigue'], ['late', 'Vencida', 'No pasó el cobro'], ['todo', 'Programada', 'Aún no toca']]
   .map(([s, t, d]) => `<li>${mood(s)}<span><b>${t}</b>${d}</span></li>`).join(''));
 on('line-demo', e => e.innerHTML = [
-  ['Noche de Gala · Platea', '1 de 4 pagadas', states(4, 1)],
+  ['Noche de Salsa en Vivo · VIP', '1 de 3 pagadas', states(3, 1)],
   ['Laptop 14 pulgadas', '2 de 6 · una vencida', states(6, 2, true)],
   ['Curso de Inglés', '3 de 3 · completo', ['paid', 'paid', 'paid']],
   ['Moto eléctrica', '3 de 6 pagadas', states(6, 3)]
@@ -85,14 +85,14 @@ on('types', e => { const who = e.dataset.who === 'm' ? 'c' : 'b';
    el comprador usa POST /v1/publico/simulacion, con las cuotas y fechas reales del plan. */
 /* El comercio usa POST /v1/publico/simulacion-comercio: lo mismo más tarifa, ITBMS y neto. */
 on('calc', form => {
-  const mode = form.dataset.mode, st = {type: 'evento', n: 4, p: 180};
+  const mode = form.dataset.mode, st = {type: 'evento', n: 3, p: 180};
   const NOTE = () => (mode === 'm' ? {
-    evento: `La última cuota se cobra ${C.ultima} días antes del evento. Si el plan no se completa, el boleto vuelve a tu inventario ${C.corte} días antes.`,
+    evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según la fecha del evento. La última se cobra ${C.ultima} días antes. Si el plan no se completa, el boleto vuelve a tu inventario ${C.corte} días antes.`,
     producto: 'Entregas cuando el plan lo indica. Tu cliente puede adelantar cuotas o pagar el saldo.',
     servicio: 'Las fechas del plan se acomodan al inicio del servicio.',
     suscripcion: 'Se cobra cada mes. La tarifa aplica a cada cobro del mes.'
   } : {
-    evento: `La última cuota se cobra ${C.ultima} días antes del evento, y tu boleto te llega al completar el plan.`,
+    evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según cuántas semanas falten: la última se cobra ${C.ultima} días antes del evento, y tu boleto te llega al completar el plan.`,
     producto: 'El comercio entrega cuando el plan lo indica. Puedes adelantar cuotas o pagar el saldo cuando quieras.',
     servicio: 'Las fechas del plan se acomodan al inicio del curso o del servicio.',
     suscripcion: 'Las suscripciones no llevan cargo por servicio. Se cobran cada mes y las cancelas cuando quieras.'
@@ -142,10 +142,10 @@ on('calc', form => {
     typeSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === st.type));
     nSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !sub && +b.dataset.n === st.n));
     nSeg.hidden = sub;
-    $('c-price-l').textContent = sub ? 'Precio al mes' : 'Precio de contado';
+    $('c-price-l').textContent = sub ? 'Precio al mes' : 'Precio de contado'; $('c-range').setAttribute('aria-label', sub ? 'Precio al mes' : 'Precio de contado');
     $('c-note').innerHTML = ic('info') + '<span>' + NOTE()[st.type] + '</span>';
     if (mode === 'm') {
-      const base = Math.floor(P / n), fee = Math.round(base * T.fee), itb = Math.round(fee * T.itbms), feeT = Math.round(P * T.fee), itbT = Math.round(feeT * T.itbms);
+      const base = Math.floor(P / n), fee = Math.round(base * T.fee), itb = Math.round(fee * T.itbms), ult = P - base * (n - 1), feeU = Math.round(ult * T.fee), feeT = fee * (n - 1) + feeU, itbT = itb * (n - 1) + Math.round(feeU * T.itbms); /* la tarifa se congela en cada cobro: el neto del plan es la suma de cada cuota */
       $('o-big').innerHTML = `${usd(base - fee - itb)} <small>${sub ? 'neto al mes' : 'neto por cuota'}</small>`;
       $('o-dl').innerHTML = dl(sub ? [['Cobro del mes', usd(P)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)]]
         : [['Precio de cada cuota', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(P - feeT - itbT), 1]]);
@@ -163,8 +163,13 @@ on('calc', form => {
   };
   typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.type = b.dataset.t; calc(); } });
   nSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.n = +b.dataset.n; calc(); } });
-  const setP = (v, from) => { v = Math.max(Math.max(10, C.precio.min), Math.min(C.precio.max, Math.round(+v || 0))); st.p = v; if (from !== 'i') $('c-price').value = v; if (from !== 'r') $('c-range').value = Math.min(1500, v); calc(); };
-  $('c-range').addEventListener('input', e => setP(e.target.value, 'r'));
+  const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+  const avisoP = msg => { const i = $('c-price'), e = $('c-price-err'); i.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (e) { e.textContent = msg || ''; e.hidden = !msg; } };
+  const setP = (v, from) => { const x = typeof v === 'number' ? v : leer(v), lo = C.precio.min, hi = C.precio.max;
+    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; avisoP(''); calc(); } return; }
+    avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
+  $('c-range').min = C.precio.min; $('c-range').max = C.precio.max;
+  $('c-range').addEventListener('input', e => setP(+e.target.value, 'r'));
   $('c-price').addEventListener('input', e => { if (e.target.value !== '') setP(e.target.value, 'i'); });
   $('c-price').addEventListener('change', e => setP(e.target.value));
   calc(); repintar.push(calc);
@@ -172,16 +177,16 @@ on('calc', form => {
 
 /* Ejemplos de precio */
 on('price-ex-b', e => { const pintar = () => { const P = 18000, cg = Math.round(P * C.cargo);
-  e.innerHTML = `<h3>Ejemplo: boleto de $180 en 4 cuotas</h3><dl>${dl([['Cada cuota', `${usd(P / 4)} + ${usd(Math.floor(cg / 4))} de cargo`], ['Cuota completa', usd(Math.floor((P + cg) / 4))], ['Pagas en total', usd(P + cg), 1]])}</dl>`; };
+  e.innerHTML = `<h3>Ejemplo: 2 entradas de $180 en 3 cuotas</h3><dl>${dl([['Cada cuota', `${usd(P / 3)} + ${usd(Math.floor(cg / 3))} de cargo`], ['Cuota completa', usd(Math.floor((P + cg) / 3))], ['Pagas en total', usd(P + cg), 1]])}</dl>`; };
   pintar(); repintar.push(pintar); });
 on('price-ex-m', e => { const pintar = () => { const P = 18000, f = Math.round(P * T.fee), it = Math.round(f * T.itbms);
-  e.innerHTML = `<h3>Ejemplo: boleto de $180 en 4 cuotas</h3><dl>${dl([['Lo cobrado al cliente, sin su cargo', usd(P)], [`Tarifa ${pc(T.fee)} %`, '−' + usd(f)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(it)], ['Te queda', usd(P - f - it), 1]])}</dl>`; };
+  e.innerHTML = `<h3>Ejemplo: 2 entradas de $180 en 3 cuotas</h3><dl>${dl([['Lo cobrado al cliente, sin su cargo del 4 %', usd(P)], [`Tarifa ${pc(T.fee)} %`, '−' + usd(f)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(it)], ['Te queda', usd(P - f - it), 1]])}</dl>`; };
   pintar(); repintar.push(pintar); });
 
 /* Panel de ejemplo */
 const dots = s => `<span class="pdots" aria-hidden="true">${s.map(x => `<i class="${x}"></i>`).join('')}</span>`;
 on('panel-rows', e => e.innerHTML = [
-  ['Ana Gómez', 'Noche de Gala · Platea', 'Evento', ['p', 'p', 'n', ''], 'Cuota 3 · 15 ene', '$46.80'],
+  ['Ana Gómez', 'Noche de Salsa en Vivo · VIP', 'Evento', ['p', 'n', ''], 'Cuota 2 · 15 ene', '$62.40'],
   ['Luis Herrera', 'Laptop 14 pulgadas', 'Producto', ['p', 'l', '', '', '', ''], 'Reintento · 17 dic', '$114.40'],
   ['Marta Ríos', 'Curso de Inglés', 'Servicio', ['p', 'p', 'p'], 'Completo', '$312.00'],
   ['Pedro Sanjur', 'Gimnasio · Mensual', 'Suscripción', ['p', 'p', 'p', 'n'], 'Próximo · 15 ene', '$29.00']
@@ -194,7 +199,7 @@ const FAQ = () => ({
     ['¿Cuánto cuesta?', `Un cargo por servicio de cuotas del ${pc(C.cargo)} % del precio, repartido en partes iguales entre tus cuotas. Lo ves antes de confirmar. Las suscripciones no lo llevan.`],
     ['¿Cuándo recibo lo que compré?', 'Tu plan te lo dice antes de confirmar. Un boleto, por ejemplo, te llega al completar las cuotas.'],
     ['¿Con qué puedo pagar?', 'Tus cuotas se cobran a tu tarjeta, y puedes cambiarla desde tu plan. Si quieres adelantar, abonas con tarjeta o con Yappy.'],
-    ['¿Qué pasa si no se puede cobrar una cuota?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día. Si el plan no se completa, se te devuelve lo abonado al precio y solo se queda la parte del cargo ya cobrada.`],
+    ['¿Qué pasa si no se puede cobrar una cuota?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día. Si el plan no se completa, te devolvemos lo que pagaste del precio y solo nos quedamos con la parte del cargo de las cuotas ya cobradas.`],
     ['¿Puedo pagar antes?', 'Sí. Desde «Mis planes» pagas una cuota antes, abonas lo que quieras (con tarjeta o con Yappy) o pagas el saldo completo.'],
     ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos y entras a «Mis planes», sin contraseñas.']],
   m: [['¿aCuotas le presta a mis clientes?', 'No. Tu cliente paga en cuotas lo que te compra, y aCuotas cobra cada cuota en su fecha y te entrega lo cobrado. aCuotas no presta dinero.'],
@@ -224,7 +229,7 @@ on('sol', form => {
     if (window.ACUOTAS_ESTATICO) { const K = window.ACUOTAS_CONTACTO || {}, txt = 'Hola, quiero vender a cuotas con aCuotas.\nNombre: ' + d.nombre + '\nNegocio: ' + d.negocio + (d.ruc ? '\nRUC: ' + d.ruc : '') + (d.tipo ? '\nQué vendo: ' + d.tipo : '') + '\nCorreo: ' + d.correo + '\nTeléfono: ' + d.telefono;
       if (K.whatsapp) { window.open('https://wa.me/' + K.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(txt), '_blank', 'noopener'); form.classList.add('is-sent'); aviso('Abrimos WhatsApp con tus datos listos. Solo toca enviar.'); return; }
       if (K.correo) { location.href = 'mailto:' + K.correo + '?subject=' + encodeURIComponent('Quiero vender a cuotas: ' + d.negocio) + '&body=' + encodeURIComponent(txt); aviso('Abrimos tu correo con tus datos listos. Solo toca enviar.'); return; }
-      aviso('Las solicitudes en línea abren muy pronto. Vuelve en unos días o escríbenos por nuestras redes.', 1); return; }
+      aviso('Recibimos tus datos en esta página, pero el envío en línea todavía no está activo. Muy pronto podrás mandarlos desde aquí.', 1); return; }
     btn.disabled = true; aviso('Enviando…');
     post('/v1/publico/solicitudes-comercio', {name: d.negocio, contacto: d.nombre, ruc: d.ruc, tipo_venta: d.tipo, correo: d.correo, telefono: d.telefono})
       .then(j => { form.classList.add('is-sent'); aviso((j && (j.mensaje || (Array.isArray(j.toast) && j.toast[1]))) || 'Recibimos tu solicitud. Te escribimos en 2 días hábiles para mostrarte aCuotas con tus productos.'); })
@@ -260,5 +265,13 @@ on('top', top => {
   mb.addEventListener('click', () => setOpen(!top.classList.contains('is-open')));
   top.querySelectorAll('.top__nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('is-open')) { setOpen(false); mb.focus(); } });
+  document.addEventListener('click', e => { if (top.classList.contains('is-open') && !top.contains(e.target)) setOpen(false); });
 });
 }
+
+/* Precarga de la demo (motor en el navegador) cuando el visitante se acerca a un botón que lleva a ella. */
+(() => { let hecho = false; const pre = () => { if (hecho) return; hecho = true;
+  ['/demo/py/pyodide.asm.wasm', '/demo/py/python_stdlib.zip', '/demo/py/pyodide.asm.mjs', '/demo/py/pyodide.mjs', '/demo/py/acuotas.zip', '/demo/app.js'].forEach(h => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); }); };
+  document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"], a[href="/mis-planes/"], a[href="/comercio/"]')) pre(); }, {passive: true});
+  document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"], a[href="/mis-planes/"], a[href="/comercio/"]')) pre(); }, {passive: true});
+  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"]')) pre(); }); })();

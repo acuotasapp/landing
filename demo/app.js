@@ -123,7 +123,7 @@ const listo = () => NET.st === 'local' || Object.keys(COL).concat('estado').ever
 const estadoDoc = () => ({facturas: S.facturas, tarea: S.tarea, hoy, config: S.config});
 
 const status = () => { const el = document.getElementById('p-sync'); if (!el) return; const con = DB && DB.conexion ? DB.conexion() : '';
-  const [tone, icon, txt] = NET.st === 'sin-db' ? ['critical', 'alert', 'Sin conexión a los datos'] : con === 'sin-conexion' ? ['critical', 'alert', 'Sin conexión con el servidor'] : RO ? ['neutral', 'lock', 'Solo lectura'] : NET.pend ? ['info', 'refresh', 'Guardando en el servidor…'] : !listo() ? ['neutral', 'clock', NET.lento ? 'Los datos tardan en llegar' : 'Cargando datos'] : ['success', 'check', 'Conectado al servidor'];
+  const [tone, icon, txt] = NET.st === 'sin-db' ? ['critical', 'alert', 'Sin conexión a los datos'] : con === 'sin-conexion' ? ['critical', 'alert', 'La demo no respondió'] : RO ? ['neutral', 'lock', 'Solo lectura'] : NET.pend ? ['info', 'refresh', 'Guardando…'] : !listo() ? ['neutral', 'clock', NET.lento ? 'Los datos tardan en llegar' : 'Cargando datos'] : ['success', 'check', 'Datos en este navegador'];
   el.innerHTML = badge(tone, icon, txt); el.dataset.st = con || NET.st; };
 
 /* ---------- Acciones en el servidor ----------
@@ -149,7 +149,7 @@ const servidor = async (metodo, ruta, cuerpo, despues) => {
   API.ocupado = true; NET.pend++; status(); bloquear(true);
   let r = null; const h0 = location.hash;
   try { r = await DB.api(metodo, ruta, cuerpo, cabeceras()); }
-  catch (e) { if (e && e.code === 'sesion_vencida') { /* la pantalla de entrar ya lo dice */ } else toast(e && e.code === 'sin_conexion' ? 'Sin conexión con el servidor' : 'No se pudo completar', errorTxt(e), 'critical'); }
+  catch (e) { if (e && e.code === 'sesion_vencida') { /* la pantalla de entrar ya lo dice */ } else toast(e && e.code === 'sin_conexion' ? 'La demo no respondió' : 'No se pudo completar', errorTxt(e), 'critical'); }
   API.ocupado = false; NET.pend--; bloquear(false); status();
   if (r) { if (Array.isArray(r.toast) && r.toast[0]) toast(r.toast[0], r.toast[1] || '', r.toast[2] || 'success'); if (despues) { try { despues(r); } catch (e) { console.error(e); } } save(); }
   /* Ronda 8: un formulario enviado con Enter deja el foco en su campo y ocupado() no dejaba redibujar (el valor guardado,
@@ -1145,7 +1145,7 @@ const tarifaMes = (m, mes) => { if (!m) return TV0; if (!PROD) return tarifaLoca
 /* «3 % de $2,414.70» o, si el mes tuvo dos tarifas, «3 % sobre $2,414.70 + 5 % sobre $300.00». */
 const tasasTxt = t => t.tasas.length > 1 ? t.tasas.map(x => pct(x.tasa) + ' % sobre ' + usd(x.base)).join(' + ') : pct(t.tasa) + ' % de ' + usd(t.base);
 const tasaCorta = t => t.tasas.length > 1 ? t.tasas.map(x => pct(x.tasa) + ' %').join(' y ') : pct(t.tasa) + ' %';
-const cargandoTv = 'Leyendo la tarifa del servidor…';
+const cargandoTv = 'Leyendo la tarifa…';
 const devuelto = (ps, mes) => r2(ps.reduce((t, p) => t + (p.refund && p.refund.st !== 'por_iniciar' && (!mes || (p.refund.fi || p.refund.f).slice(0, 7) === mes) ? p.refund.m : 0), 0));
 const cobros = ps => ps.flatMap(p => p.intents.map(x => Object.assign({p}, x))).sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : (a.ref < b.ref ? 1 : -1));
 /* Referencia del intento: la interna de aCuotas y, si la hay, la de la pasarela (SIM-…, la que sale en su reporte). */
@@ -1684,7 +1684,7 @@ const AX = {
   'Los endpoints son una propuesta de nombres para conversar: el equipo de desarrollo decide la forma final.']
 };
 
-V['x-anexo'] = () => (location.replace('#x-galeria'), ''); V['x-anexo-interno'] = () => `<main class="ac-site u-wide"><div class="ac-pagehead"><div><h1>Anexo para desarrollo</h1><p>Lista de pantallas de este prototipo, con los datos que muestra cada una y los endpoints que necesitaría. Los nombres siguen la hoja de ruta del motor de cobro. Todo es propuesta para conversar.</p></div><a class="ac-btn ac-btn--secondary ac-btn--plain" href="#x-galeria">Ver la galería</a></div>
+V['x-anexo'] = () => (location.replace('#c-tienda'), ''); const _anexoNoPublico = () => `<main class="ac-site u-wide"><div class="ac-pagehead"><div><h1>Anexo para desarrollo</h1><p>Lista de pantallas de este prototipo, con los datos que muestra cada una y los endpoints que necesitaría. Los nombres siguen la hoja de ruta del motor de cobro. Todo es propuesta para conversar.</p></div><a class="ac-btn ac-btn--secondary ac-btn--plain" href="#x-galeria">Ver la galería</a></div>
  <div class="ac-alert ac-alert--info" role="status">${ic('info')}<div class="ac-alert__body"><span class="ac-alert__title">Cómo leerlo</span>«Piloto» es lo que pide la hoja de ruta para la versión 1 con eventos. «Después» es el producto completo, con los cuatro tipos. El prototipo no tiene backend: guarda datos de ejemplo en el navegador.</div></div>
  ${AX.pantallas.map(g => `<div class="ac-tablewrap"><div class="ac-tablewrap__bar"><div><h2>${g.rol} · ${g.items.length} pantallas</h2><span class="ac-help">${g.nota}</span></div></div>${tabla([['Pantalla'], ['Fase'], ['Datos que muestra'], ['Acciones'], ['Endpoints propuestos']], g.items.map(i => [`<a href="#${i[0]}"><strong>${i[1]}</strong></a><span class="ac-help u-block ac-num">#${i[0]}</span>`, i[2] === 'Piloto' ? badge('info', 'check', 'Piloto') : badge('neutral', 'clock', 'Después'), i[3], i[4], i[5].map(e => `<span class="u-ep">${esc(e)}</span>`).join('')]))}</div>`).join('')}
  <div class="ac-tablewrap"><div class="ac-tablewrap__bar"><div><h2>Recursos</h2><span class="ac-help">Lo que la interfaz lee y escribe, y la tabla de la hoja de ruta de donde sale</span></div></div>${tabla([['Recurso'], ['Campos que usa la interfaz'], ['Tabla de la hoja de ruta']], AX.recursos.map(r => [`<strong>${r[0]}</strong>`, r[1], r[2]]))}</div>
@@ -1699,7 +1699,7 @@ V['x-anexo'] = () => (location.replace('#x-galeria'), ''); V['x-anexo-interno'] 
 const GAL = (() => { const seen = {}; return AX.pantallas.flatMap(g => g.items.map(i => { const k = seen[i[0]] ? i[0] + '-sub' : i[0]; seen[i[0]] = 1; return {k, r: i[0], name: i[1], rol: g.rol, fase: i[2], desc: i[3]}; })); })();
 let LB = {xs: [], i: 0, d: 'm'};
 const galLista = () => { const r = S.f.grol || 'todos'; return GAL.filter(x => r === 'todos' || x.rol === r); };
-V['x-galeria'] = () => (location.replace('#c-tienda'), ''); V['x-galeria-interna'] = () => { const d = S.f.gdev || 'm', xs = galLista();
+V['x-galeria'] = () => (location.replace('#c-tienda'), ''); const _galeriaNoPublica = () => { const d = S.f.gdev || 'm', xs = galLista();
   return `<main class="ac-site u-wide"><div class="ac-pagehead"><div><h1>Galería de pantallas</h1><p>Las ${GAL.length} pantallas de la interfaz con los datos de ejemplo. Toca una para verla completa y pasar a la siguiente.</p></div></div>
  <div class="ac-filterbar">${seg('grol', [['todos', 'Todas'], ['Consumidor', 'Comprador'], ['Comercio', 'Comercio'], ['Operación', 'Operación']], 'Rol')}${seg('gdev', [['m', 'Celular'], ['d', 'Computadora']], 'Dispositivo')}<span class="ac-help">${xs.length} ${xs.length === 1 ? 'pantalla' : 'pantallas'}</span></div>
  <ul class="p-gal p-gal--${d}" role="list">${xs.map((x, i) => `<li><button type="button" class="p-gal__item" data-lb="${i}" aria-label="Ver ${esc(x.name)}"><span class="p-gal__img"><img src="galeria/t${d}/${x.k}.jpg" alt="" loading="lazy" width="${d === 'm' ? 300 : 480}" height="${d === 'm' ? 420 : 300}"></span><span class="p-gal__cap"><b>${esc(x.name)}</b><span>${x.rol === 'Consumidor' ? 'Comprador' : x.rol} · ${x.fase}</span></span></button></li>`).join('')}</ul></main>`; };
@@ -1845,7 +1845,7 @@ const A = {
       run: () => servidor('POST', '/v1/interno/facturas/' + enc(k), {st: 'pagada'})}); },
   'o-hook': (p, a) => servidor('POST', '/v1/interno/webhooks/envios/' + enc(a.dataset.id) + '/reenvio', {}, r => { const h = r.envio || r.webhook || r.hook || {};
     if (!(Array.isArray(r.toast) && r.toast[0])) toast(h.st === 'entregado' ? 'Webhook reenviado y entregado' : 'Webhook reenviado', h.st === 'entregado' ? 'El comercio respondió.' : h.st ? 'Estado: ' + (h.estado_txt || h.st) + '.' : 'Revisa su estado en la lista.', h.st && h.st !== 'entregado' ? 'info' : 'success'); }),
-  reiniciar: () => { if (!EDIT) return; if (!S.merchants.length) { reiniciar(); return; } ask({title: 'Reiniciar la demo', body: '<p>Se borran las compras y los cambios que se hicieron, para todos los que usan la demo, y vuelven los datos iniciales.</p>', ok: 'Reiniciar', danger: 1, run: () => reiniciar()}); }
+  reiniciar: () => { if (!EDIT) return; if (!S.merchants.length) { reiniciar(); return; } ask({title: 'Reiniciar la demo', body: '<p>Se borran las compras y los cambios que hiciste en este navegador, y vuelven los datos iniciales.</p>', ok: 'Reiniciar', danger: 1, run: () => reiniciar()}); }
 };
 Object.assign(A, A_ABONOS);  // abonos, Yappy y comercio ante el banco (45-abonos.js)
 if (typeof A_AVISOS !== 'undefined') Object.assign(A, A_AVISOS);
