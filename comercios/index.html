@@ -16,14 +16,12 @@
  <a class="top__brand" href="#inicio"><img class="lt" src="assets/logo-azul.svg" alt="aCuotas"><img class="dk" src="assets/logo-amarillo.svg" alt=""></a>
  <nav aria-label="Principal"><ul class="top__nav" id="menu">
   <li><a href="#como">Cómo funciona</a></li>
-  <li><a href="#vender">Botón y enlace</a></li>
-  <li><a href="#panel">Tu panel</a></li>
+  <li><a href="#tipos">Qué vender</a></li>
   <li><a href="#tarifa">Tarifa</a></li>
-  <li><a href="#empezar">Empezar</a></li>
   <li><a href="#preguntas">Preguntas</a></li>
-  <li><a href="/comercio/">Panel (demo)</a></li>
+  <li class="top__only-m"><a href="#empezar">Quiero vender a cuotas</a></li>
  </ul></nav>
- <a class="ac-btn ac-btn--primary ac-btn--sm ac-btn--plain top__cta" href="#empezar">Quiero vender a cuotas</a>
+ <a class="ac-btn ac-btn--primary ac-btn--sm ac-btn--plain top__cta" href="#empezar"><span class="top__cta-l">Quiero vender a cuotas</span><span class="top__cta-s">Empezar</span></a>
  <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg class="ac-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
 
@@ -31,8 +29,8 @@
 <section class="hero hero--y" id="inicio" aria-labelledby="h-hero"><div class="hero__in">
  <div class="hero__txt">
   <h1 id="h-hero">Vende a cuotas</h1>
-  <p class="hero__lead">Cuotas, suscripciones y cobros recurrentes en un solo panel. Tu cliente paga por partes. aCuotas cobra cada cuota en su fecha, avisa y reintenta. El dinero entra directo a tu cuenta. Tú vendes, sin prestar dinero y sin perseguir pagos.</p>
-  <div class="hero__cta"><a class="ac-btn ac-btn--primary ac-btn--lg" href="#empezar">Quiero vender a cuotas</a><a class="ac-btn ac-btn--ghost ac-btn--lg ac-btn--plain" href="/comercio/">Ver el panel de prueba</a></div>
+  <p class="hero__lead">Tu cliente paga por partes; aCuotas cobra cada cuota y el dinero entra directo a tu cuenta.</p>
+  <div class="hero__cta"><a class="ac-btn ac-btn--primary ac-btn--lg" href="#empezar">Quiero vender a cuotas</a><a class="ac-btn ac-btn--ghost ac-btn--lg ac-btn--plain" href="/comercio/">Panel de prueba</a></div>
  </div>
  <div class="hero__art">
   <img class="hero__mascot" src="assets/sonrisa-azul.svg" alt="">
@@ -53,60 +51,48 @@
  <ol class="steps">
   <li><span class="steps__n">1</span><h3>Tu cliente elige aCuotas</h3><p>Con el botón PÁGALO en tu tienda o con un enlace de plan que le mandas.</p></li>
   <li><span class="steps__n">2</span><h3>Confirma su plan</h3><p>Escoge cuotas, día de cobro y medio de pago, y acepta las reglas. Paga la primera cuota.</p></li>
-  <li><span class="steps__n">3</span><h3>aCuotas cobra cada cuota</h3><p>De su tarjeta, en la fecha del plan. Avisa antes y reintenta si no pasa.</p></li>
+  <li><span class="steps__n">3</span><h3>aCuotas cobra cada cuota</h3><p>De su tarjeta, en la fecha del plan. Avisa antes (tú eliges los días) y reintenta si no pasa.</p></li>
   <li><span class="steps__n">4</span><h3>El dinero llega a tu cuenta</h3><p>Tu banco deposita cada cobro en tu cuenta. En tu panel ves cada cobro y la conciliación del mes.</p></li>
  </ol>
- <ul class="feats feats--soft">
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-refresh"/></svg><h3>Cobro automático</h3><p>Cada cuota se descuenta sola de la tarjeta de tu cliente. Si quiere adelantar, abona con tarjeta o con Yappy.</p></li>
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-bell"/></svg><h3>Avisos y reintentos</h3><p>Avisamos <span data-c="aviso">7 y 2 días antes</span> de cada cobro, y tú puedes elegir otros días. Si uno no pasa, reintentamos <span data-c="reint">a los 2 y a los 5 días</span>.</p></li>
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Sin prestar dinero</h3><p>aCuotas no le presta dinero a tu cliente ni le pide papeleo. Tu cliente paga en cuotas lo que te compra.</p></li>
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-file"/></svg><h3>Reglas aceptadas</h3><p>Cancelaciones, devoluciones y eventos pospuestos siguen reglas que tu cliente acepta antes de confirmar.</p></li>
- </ul>
 </div></section>
 
 <section class="sec sec--soft" id="tipos" aria-labelledby="h-tipos"><div class="wrap">
  <h2 id="h-tipos">Qué puedes vender a cuotas</h2>
  <p class="lead">Cada producto tiene sus propias reglas de cobro, entrega y cancelación, ya resueltas para ti.</p>
-<nav class="prtabs" aria-label="Productos"><ul><li><a href="#p-evento"><svg class="ac-icon" aria-hidden="true"><use href="#i-event"/></svg><span>Eventos</span></a></li><li><a href="#p-producto"><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg><span>Productos</span></a></li><li><a href="#p-servicio"><svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Servicios</span></a></li><li><a href="#p-suscripcion"><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg><span>Suscripciones</span></a></li><li><a href="#p-abono"><svg class="ac-icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Abonos</span></a></li><li><a href="#p-enlace"><svg class="ac-icon" aria-hidden="true"><use href="#i-external"/></svg><span>Enlace de plan</span></a></li></ul></nav>
+<nav class="prtabs" aria-label="Productos"><ul><li><a href="#p-evento"><svg class="ac-icon" aria-hidden="true"><use href="#i-event"/></svg><span>Eventos</span></a></li><li><a href="#p-producto"><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg><span>Productos</span></a></li><li><a href="#p-servicio"><svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Servicios</span></a></li><li><a href="#p-suscripcion"><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg><span>Suscripciones</span></a></li><li><a href="#p-abono"><svg class="ac-icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Abonos</span></a></li></ul></nav>
 <div class="prs">
 <article class="pr pr--evento" id="p-evento" aria-labelledby="h-p-evento">
- <div class="pr__txt"><span class="pr__tag"><svg class="ac-icon" aria-hidden="true"><use href="#i-event"/></svg>Eventos</span><h3 id="h-p-evento">Vende más boletos, sin perder el inventario</h3><p class="pr__ex">Conciertos, teatro, deportes, festivales</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>La última cuota se cobra <span data-c="ultima">37 días</span> antes del evento</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Si un plan no se completa, el boleto vuelve a tu inventario <span data-c="corte">30 días</span> antes</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Reglas para eventos pospuestos o cancelados, ya aceptadas por el comprador</span></li></ul><a class="pr__cta" href="/demo/?tienda=Boletos+Mar+Azul#m-productos" data-demo>Ver un evento en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+ <div class="pr__txt"><h3 id="h-p-evento" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-event"/></svg>Vende más boletos, sin perder el inventario</h3><p class="pr__ex">Conciertos, teatro, deportes, festivales</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>La última cuota se cobra <span data-c="ultima">37 días</span> antes del evento</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Si un plan no se completa, el boleto vuelve a tu inventario <span data-c="corte">30 días</span> antes</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Reglas para eventos pospuestos o cancelados, ya aceptadas por el comprador</span></li></ul><a class="pr__cta" href="/demo/?tienda=Boletos+Mar+Azul#m-productos" data-demo>Ver un evento en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
  <div class="pr__art"><div class="mk mk--ticket" role="img" aria-label="Ejemplo: 2 entradas VIP para Noche de Salsa en Vivo en 3 cuotas; la última se cobra 37 días antes del evento">
  <div class="tk"><div class="tk__main"><span class="tk__k">Entrada VIP · ejemplo</span><b>Noche de Salsa en Vivo</b><small>Sáb 20 mar 2027 · 8:00 p. m.</small></div><div class="tk__stub"><span>2</span><small>entradas</small></div></div>
  <ol class="tl tl--4"><li class="on"><i></i><span>14 dic</span><small>1.ª cuota</small></li><li class="nx"><i></i><span>15 ene</span><small>2.ª</small></li><li class="last"><i></i><span>11 feb</span><small>última</small></li><li class="ev"><i><svg class="ac-icon" aria-hidden="true"><use href="#i-event"/></svg></i><span>20 mar</span><small>evento</small></li></ol>
  <p class="mk__note"><svg class="ac-icon" aria-hidden="true"><use href="#i-ticket"/></svg>3 cuotas de $62.40. Las entradas se entregan al pagar la última.</p></div></div></article>
 <article class="pr pr--producto pr--rev" id="p-producto" aria-labelledby="h-p-producto">
- <div class="pr__txt"><span class="pr__tag"><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg>Productos</span><h3 id="h-p-producto">Ventas grandes, sin fiar</h3><p class="pr__ex">Tecnología, electrodomésticos, muebles</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Defines cuántas cuotas ofreces en cada producto</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Entregas al completar el plan: tu mercancía no sale sin pagar</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Si aceptas el riesgo, puedes entregar desde la primera cuota</span></li></ul><a class="pr__cta" href="/demo/?tienda=Tienda+Altamira#m-productos" data-demo>Ver un producto en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+ <div class="pr__txt"><h3 id="h-p-producto" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg>Ventas grandes, sin fiar</h3><p class="pr__ex">Tecnología, electrodomésticos, muebles</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Defines cuántas cuotas ofreces en cada producto</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Entregas al completar el plan: tu mercancía no sale sin pagar</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Si aceptas el riesgo, puedes entregar desde la primera cuota</span></li></ul><a class="pr__cta" href="/demo/?tienda=Tienda+Altamira#m-productos" data-demo>Ver un producto en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
  <div class="pr__art"><div class="mk mk--order" role="img" aria-label="Ejemplo: laptop en 6 cuotas, 2 pagadas; el comercio la entrega al completar el plan">
  <div class="od__head"><span class="od__img"><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg></span><div><b>Laptop 14 pulgadas</b><small>6 cuotas de $114.40</small></div></div>
  <div class="od__bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="nx"></i><i></i><i></i><i></i></div>
  <ol class="od__steps"><li class="done"><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Compra confirmada</span></li><li class="now"><svg class="ac-icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Pagando · 2 de 6</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg><span>Entrega al completar</span></li></ol></div></div></article>
 <article class="pr pr--servicio" id="p-servicio" aria-labelledby="h-p-servicio">
- <div class="pr__txt"><span class="pr__tag"><svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Servicios</span><h3 id="h-p-servicio">Matrículas llenas y cobradas a tiempo</h3><p class="pr__ex">Cursos, salud, talleres, viajes</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cobra matrículas, tratamientos y paquetes por partes</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tú defines las cuotas y fechas de cada servicio</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Sin perseguir pagos a tus alumnos o pacientes</span></li></ul><a class="pr__cta" href="/demo/?tienda=Academia+Lumen#m-productos" data-demo>Ver un servicio en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+ <div class="pr__txt"><h3 id="h-p-servicio" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Matrículas llenas y cobradas a tiempo</h3><p class="pr__ex">Cursos, salud, talleres, viajes</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cobra matrículas, tratamientos y paquetes por partes</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tú defines las cuotas y fechas de cada servicio</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Sin perseguir pagos a tus alumnos o pacientes</span></li></ul><a class="pr__cta" href="/demo/?tienda=Academia+Lumen#m-productos" data-demo>Ver un servicio en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
  <div class="pr__art"><div class="mk mk--course" role="img" aria-label="Ejemplo: calendario de un curso de inglés con la primera clase y las siguientes">
  <div class="cs__head"><b>Curso de Inglés · Nivel 2</b><small>Empieza el lun 1 feb · 12 semanas</small></div>
  <div class="cs__cal" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
  <b class="cs__mes">ene</b><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i><b class="cs__mes">feb</b><i class="cs-s">1</i><i class="">2</i><i class="cs-c">3</i><i class="">4</i><i class="cs-c">5</i><i class="">6</i><i class="">7</i></div>
  <div class="cs__leg"><span><i class="cs-s"></i>Primera clase</span><span><i class="cs-c"></i>Clases</span></div></div></div></article>
 <article class="pr pr--suscripcion pr--rev" id="p-suscripcion" aria-labelledby="h-p-suscripcion">
- <div class="pr__txt"><span class="pr__tag"><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg>Suscripciones</span><h3 id="h-p-suscripcion">Ingreso fijo cada mes</h3><p class="pr__ex">Gimnasios, membresías, clases mensuales</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cobro mensual automático a la tarjeta del cliente</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Reintentos solos si una tarjeta falla</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tus clientes pausan o cancelan desde su plan, sin llamarte</span></li></ul><a class="pr__cta" href="/demo/?tienda=Gimnasio+Pulso#m-planes" data-demo>Ver suscripciones en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+ <div class="pr__txt"><h3 id="h-p-suscripcion" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg>Ingreso fijo cada mes</h3><p class="pr__ex">Gimnasios, membresías, clases mensuales</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cobro mensual automático a la tarjeta del cliente</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Reintentos solos si una tarjeta falla</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tus clientes pausan o cancelan desde su plan, sin llamarte</span></li></ul><a class="pr__cta" href="/demo/?tienda=Gimnasio+Pulso#m-planes" data-demo>Ver suscripciones en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
  <div class="pr__art"><div class="mk mk--member" role="img" aria-label="Ejemplo: membresía de gimnasio de 29 dólares al mes, cobrada sola cada mes">
  <div class="mb__card"><span class="mb__k"><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg>Membresía mensual</span><b>Gimnasio Pulso</b><div class="mb__price">$29<small>/mes</small></div></div>
  <ul class="mb__months"><li class="ok"><span>Oct</span><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg></li><li class="ok"><span>Nov</span><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg></li><li class="ok"><span>Dic</span><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg></li><li class="nx"><span>Ene</span><small>15</small></li><li><span>Feb</span></li><li><span>Mar</span></li></ul>
  <div class="mb__acts"><span><svg class="ac-icon" aria-hidden="true"><use href="#i-clock"/></svg>Pausar</span><span><svg class="ac-icon" aria-hidden="true"><use href="#i-x"/></svg>Cancelar</span></div></div></div></article>
 <article class="pr pr--abono" id="p-abono" aria-labelledby="h-p-abono">
- <div class="pr__txt"><span class="pr__tag"><svg class="ac-icon" aria-hidden="true"><use href="#i-plus"/></svg>Abonos</span><h3 id="h-p-abono">Tus clientes pagan antes y tú cobras antes</h3><p class="pr__ex">Pagos adelantados de tus clientes</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>El cliente abona cuando quiere desde su plan</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>El plan se acorta desde la última cuota</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Ves cada abono en el plan del cliente, con su fecha</span></li></ul><a class="pr__cta" href="/demo/?tienda=Tienda+Altamira#m-planes" data-demo>Ver los planes en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+ <div class="pr__txt"><h3 id="h-p-abono" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-plus"/></svg>Tus clientes pagan antes y tú cobras antes</h3><p class="pr__ex">Pagos adelantados de tus clientes</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>El cliente abona cuando quiere desde su plan</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>El plan se acorta desde la última cuota</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Ves cada abono en el plan del cliente, con su fecha</span></li></ul><a class="pr__cta" href="/demo/?tienda=Tienda+Altamira#m-planes" data-demo>Ver los planes en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
  <div class="pr__art"><div class="mk mk--abono" role="img" aria-label="Ejemplo: con un abono de 114 dólares con 40 centavos el plan termina una cuota antes">
  <div class="ab__row"><span class="ab__k">Antes</span><div class="ab__bar"><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i class="cut"></i></div><small>termina en mayo</small></div>
  <div class="ab__chip"><svg class="ac-icon" aria-hidden="true"><use href="#i-plus"/></svg>Tu cliente abona $114.40</div>
  <div class="ab__row"><span class="ab__k">Después</span><div class="ab__bar"><i class="p"></i><i class="p"></i><i class="x"></i><i></i><i></i></div><small><b>termina en abril</b></small></div>
  <p class="mk__note"><svg class="ac-icon" aria-hidden="true"><use href="#i-info"/></svg>Las cuotas no suben: el plan se acorta desde la última.</p></div></div></article>
-<article class="pr pr--enlace pr--rev" id="p-enlace" aria-labelledby="h-p-enlace">
- <div class="pr__txt"><span class="pr__tag"><svg class="ac-icon" aria-hidden="true"><use href="#i-external"/></svg>Enlace de plan</span><h3 id="h-p-enlace">Sin tienda en línea, igual vendes a cuotas</h3><p class="pr__ex">Para vender por WhatsApp, Instagram o en persona</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Creas el plan en tu panel en un minuto</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lo mandas por WhatsApp, correo o código QR</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>El cliente paga con tarjeta y tú lo ves al instante</span></li></ul><a class="pr__cta" href="/demo/#m-enlace" data-demo>Crear un enlace de prueba<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
- <div class="pr__art"><div class="mk mk--link" role="img" aria-label="Ejemplo: el vendedor manda por WhatsApp un enlace de plan de 4 cuotas para un sofá">
- <div class="lk__bub lk__bub--in">Hola, te paso el plan para el sofá</div>
- <div class="lk__card"><span class="lk__logo">a</span><div><b>Sofá 3 puestos</b><small>4 cuotas de $78.00</small><small class="lk__url">acuotasapp.com/p/R4T8WN</small></div></div>
- <div class="lk__bub lk__bub--out">¡Listo, ya lo pagué! <svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg></div></div></div></article>
 </div>
 </div></section>
 
@@ -118,7 +104,7 @@
    <div class="shop" aria-label="Checkout de una tienda de ejemplo"><b class="shop__h">Pago</b>
     <div class="shop__ln"><span>Subtotal</span><span>$560.75</span></div><div class="shop__ln"><span>ITBMS</span><span>$39.25</span></div><div class="shop__ln shop__ln--t"><span>Total</span><span>$600.00</span></div>
     <div class="shop__btn">Tarjeta</div>
-    <a class="ac-paybtn" href="#calculadora" aria-label="Págalo a cuotas con aCuotas"><span>Págalo</span><img src="assets/logo-amarillo.svg" alt=""></a>
+    <span class="ac-paybtn" role="img" aria-label="Botón Págalo de aCuotas"><span>Págalo</span><img src="assets/logo-amarillo.svg" alt=""></span>
     <div class="shop__btn shop__btn--o">Transferencia</div></div>
   </article>
   <article class="way">
@@ -126,7 +112,7 @@
    <div class="chat" aria-label="Ejemplo de un enlace de plan enviado por chat">
     <div class="chat__bub chat__bub--in">Hola, ¿el curso se puede pagar por partes?</div>
     <div class="chat__bub chat__bub--out">¡Claro! Aquí tienes tu plan:
-     <a class="chat__link" href="#calculadora"><span class="chat__logo"><img src="assets/sonrisa-azul.svg" alt=""></span><span><b>Curso de Inglés · 12 semanas</b><small>3 cuotas de $104.00<br><span class="nowrap">acuotasapp.com/p/K7Q2MD</span></small></span></a></div>
+     <span class="chat__link"><span class="chat__logo"><img src="assets/sonrisa-azul.svg" alt=""></span><span><b>Curso de Inglés · 12 semanas</b><small>3 cuotas de $104.00<br><span class="nowrap">acuotasapp.com/p/K7Q2MD</span></small></span></span></div>
     <div class="chat__bub chat__bub--in">Listo, ya lo confirmé. ¡Gracias!</div>
    </div>
   </article>
@@ -155,6 +141,14 @@
  </ul>
 </div></section>
 
+<section class="sec" id="tarifa" aria-labelledby="h-tarifa"><div class="wrap">
+ <h2 id="h-tarifa">Pagas solo por lo que se cobra</h2>
+ <div class="prices">
+  <article class="price price--m"><span class="price__k">Tarifa de aCuotas</span><div class="price__n" data-c="tarifa">3 %</div><p class="price__u">de cada cuota cobrada, más ITBMS. El cargo del 4 % lo paga tu cliente aparte y no sale de tu venta.</p>
+   <ul><li>Si una cuota no se cobra, no pagas tarifa por ella.</li><li>Factura electrónica cada mes, aparte.</li><li>La tarifa final queda firmada en tu contrato.</li><li>Aparte va la comisión de tu banco por cobros con tarjeta.</li></ul></article>
+ </div>
+</div></section>
+
 <section class="sec sec--soft" id="calculadora" aria-labelledby="h-calc"><div class="wrap">
  <h2 id="h-calc">¿Cuánto te queda de cada venta?</h2>
  <p class="lead">Escoge el tipo de venta, el precio y las cuotas que ofreces.</p>
@@ -169,16 +163,7 @@
   </form>
   <div class="calc__side calc__side--m" aria-live="polite"><span class="calc__k">Te queda</span><div class="calc__big" id="o-big"></div><dl class="calc__dl" id="o-dl"></dl></div>
  </div>
- <p class="small">Montos de ejemplo, redondeados al centavo. El neto es antes de la comisión de tu banco por cobros con tarjeta.</p>
-</div></section>
-
-<section class="sec" id="tarifa" aria-labelledby="h-tarifa"><div class="wrap">
- <h2 id="h-tarifa">Pagas solo por lo que se cobra</h2>
- <div class="prices">
-  <article class="price price--m"><span class="price__k">Tarifa de aCuotas</span><div class="price__n" data-c="tarifa">3 %</div><p class="price__u">del precio de cada cuota cobrada, sin el cargo del comprador, más ITBMS sobre esa tarifa. Tu cliente paga aparte un cargo por servicio de cuotas del 4 % (0 % en suscripciones): ese cargo no sale de tu venta.</p>
-   <ul><li>Si una cuota no se cobra, no pagas tarifa por ella.</li><li>Factura electrónica cada mes, aparte.</li><li>La tarifa final queda firmada en tu contrato.</li><li>Antes de la comisión de tu banco por cobros con tarjeta.</li></ul></article>
-  <div class="ex ex--side"><div id="price-ex-m"></div></div>
- </div>
+ <p class="small">Montos de ejemplo, redondeados al centavo en cada cuota.</p>
 </div></section>
 
 <section class="sec sec--soft" id="reglas" aria-labelledby="h-reglas"><div class="wrap">
@@ -195,10 +180,10 @@
 
 <section class="sec" id="empezar" aria-labelledby="h-emp"><div class="wrap">
  <h2 id="h-emp">De la firma a tu primera venta a cuotas</h2>
- <div class="cs-s">
+ <div class="start">
   <ol class="onb onb--v">
    <li><b>Firmamos el contrato</b><span>Con tu tarifa y las reglas de cancelación para tus clientes.</span></li>
-   <li><b>Conectamos tu cobro</b><span>Tu afiliación con el banco para cobros sin el cliente presente y las credenciales de tu pasarela.</span></li>
+   <li><b>Conectamos tu cobro</b><span>Conectamos tu cuenta del banco para cobrar las cuotas automáticamente. Te guiamos en cada paso.</span></li>
    <li><b>Cobro de prueba</b><span>Hacemos un cobro aprobado y uno rechazado para confirmar que todo funciona.</span></li>
    <li><b>Activamos tu comercio</b><span>Configuras tus productos, eventos o servicios y empiezas a vender.</span></li>
   </ol>
@@ -207,12 +192,12 @@
    <h3>¿Listo para vender a cuotas?</h3>
    <p>Cuéntanos de tu negocio y te mostramos aCuotas con tus propios productos.</p>
    <form class="sol" id="sol" novalidate>
-    <div class="ac-field"><label class="ac-label" for="s-nombre">Tu nombre</label><input class="ac-input" id="s-nombre" name="nombre" autocomplete="name" maxlength="80" required></div>
-    <div class="ac-field"><label class="ac-label" for="s-negocio">Nombre del negocio</label><input class="ac-input" id="s-negocio" name="negocio" autocomplete="organization" maxlength="80" required></div>
-    <div class="ac-field"><label class="ac-label" for="s-ruc">RUC (opcional)</label><input class="ac-input" id="s-ruc" name="ruc" maxlength="30" placeholder="155123456-2-2026"></div>
+    <div class="ac-field"><label class="ac-label" for="s-nombre">Tu nombre</label><input aria-describedby="s-nombre-e" class="ac-input" id="s-nombre" name="nombre" autocomplete="name" maxlength="80" required><span class="ac-error" id="s-nombre-e" hidden>Escribe tu nombre (al menos 3 letras).</span></div>
+    <div class="ac-field"><label class="ac-label" for="s-negocio">Nombre del negocio</label><input aria-describedby="s-negocio-e" class="ac-input" id="s-negocio" name="negocio" autocomplete="organization" maxlength="80" required><span class="ac-error" id="s-negocio-e" hidden>Escribe el nombre del negocio.</span></div>
+    <div class="ac-field"><label class="ac-label" for="s-ruc">RUC (opcional)</label><input class="ac-input" id="s-ruc" name="ruc" maxlength="30" aria-describedby="s-ruc-h"><span class="ac-help" id="s-ruc-h">Ej.: 155123456-2-2026</span></div>
     <div class="ac-field"><label class="ac-label" for="s-tipo">Qué vendes</label><div class="ac-select"><select id="s-tipo" name="tipo"><option value="evento">Boletos de eventos</option><option value="producto">Productos</option><option value="servicio">Servicios</option><option value="suscripcion">Suscripciones</option></select><svg class="ac-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div></div>
-    <div class="ac-field"><label class="ac-label" for="s-correo">Correo</label><input class="ac-input" id="s-correo" name="correo" type="email" autocomplete="email" maxlength="120" required></div>
-    <div class="ac-field"><label class="ac-label" for="s-tel">Teléfono</label><input class="ac-input" id="s-tel" name="telefono" type="tel" autocomplete="tel" maxlength="20" placeholder="6123-4567" required></div>
+    <div class="ac-field"><label class="ac-label" for="s-correo">Correo</label><input aria-describedby="s-correo-e" class="ac-input" id="s-correo" name="correo" type="email" autocomplete="email" maxlength="120" required><span class="ac-error" id="s-correo-e" hidden>Revisa el correo: debe tener @ y un dominio.</span></div>
+    <div class="ac-field"><label class="ac-label" for="s-tel">Teléfono</label><input class="ac-input" id="s-tel" name="telefono" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="s-tel-h s-tel-e"><span class="ac-error" id="s-tel-e" hidden>El teléfono debe tener al menos 7 dígitos.</span><span class="ac-help" id="s-tel-h">Ej.: 6123-4567</span></div>
     <p class="sol__msg" id="sol-msg" role="status" hidden></p>
     <button class="ac-btn ac-btn--primary ac-btn--lg sol__btn" type="submit">Quiero que me contacten</button><p class="sol__priv">Usamos tus datos solo para contactarte sobre aCuotas.</p>
    </form>
@@ -228,7 +213,7 @@
 <section class="cta cta--y" aria-labelledby="h-cta"><div class="wrap cta__in">
  <img src="assets/sonrisa-azul.svg" alt="" class="cta__m">
  <div><h2 id="h-cta">Vende hoy. Cobra a tiempo.</h2><p>Pon el botón PÁGALO en tu tienda o manda tu primer enlace de plan.</p></div>
- <div class="cta__b"><a class="ac-btn ac-btn--primary ac-btn--lg" href="#empezar">Quiero vender a cuotas</a><a class="ac-btn ac-btn--secondary ac-btn--lg ac-btn--plain" href="/comercio/">Ver el panel de prueba</a></div>
+ <div class="cta__b"><a class="ac-btn ac-btn--primary ac-btn--lg" href="#empezar">Quiero vender a cuotas</a><a class="ac-btn ac-btn--secondary ac-btn--lg ac-btn--plain" href="/comercio/">Panel de prueba</a></div>
 </div></section>
 </main>
 

@@ -141,7 +141,7 @@ on('calc', form => {
     $('o-dl').innerHTML = dl([['Precio de contado', usd(P)], [`Cargo por servicio de cuotas, ${pc(C.cargo)} %`, usd(cargo)], ['Total de tu plan', usd(total), 1], ['Hoy pagas', 'Cuota 1 · ' + usd(q)]]);
   };
   typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const ahora = b.dataset.t === 'suscripcion', EJ = {evento: [180, 3], producto: [660, 6], servicio: [300, 3], suscripcion: [29, 1]}[b.dataset.t];
-    if (!st.tocado && EJ) { st.p = EJ[0]; st.n = EJ[1]; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); }
+    if (!st.tocado && EJ) { st.p = EJ[0]; st.n = EJ[1]; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); } else if (($('c-price-err') || {}).dataset && $('c-price-err').dataset.t === 'info') avisoP('');
     st.type = b.dataset.t; const nota = $('calc-nota'); if (nota) nota.hidden = ahora; calc(); });
   nSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.n = +b.dataset.n; calc(); } });
   const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
@@ -173,14 +173,12 @@ on('panel-rows', e => e.innerHTML = [
 
 /* Preguntas */
 const FAQ = () => ({
-  b: [['¿aCuotas me presta dinero?', 'No. aCuotas gestiona el cobro de tus cuotas para el comercio donde compras. Ves el total exacto antes de confirmar, sin papeleo.'],
-    ['¿Dónde encuentro aCuotas?', 'En las tiendas que muestran el botón PÁGALO al pagar, o en el enlace de plan que te manda el vendedor por WhatsApp o correo.'],
-    ['¿Cuánto cuesta?', `Un cargo por servicio de cuotas del ${pc(C.cargo)} % del precio, repartido en partes iguales entre tus cuotas. Lo ves antes de confirmar. Las suscripciones no lo llevan.`],
+  b: [['¿aCuotas me presta dinero?', 'No. aCuotas cobra tus cuotas para el comercio donde compras. No hay préstamo ni papeleo, y ves el total exacto antes de confirmar.'],
+    ['¿Qué pasa si un cobro no pasa?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día o cambiar de tarjeta desde tu plan.`],
+    ['¿Y si cancelo o el plan no se completa?', `Te devolvemos lo que pagaste del precio, en dinero y a la misma tarjeta. Solo nos quedamos con el cargo de las cuotas ya cobradas. En los primeros ${C.devol} días hábiles, te devolvemos todo.`],
+    ['¿Y si se cancela o se pospone el evento?', 'Si se cancela, te devolvemos el 100 %, cargo incluido. Si se pospone, mantienes tu plan con la nueva fecha o pides el 100 % en los siguientes 30 días.'],
     ['¿Cuándo recibo lo que compré?', 'Tu plan te lo dice antes de confirmar. Un boleto, por ejemplo, te llega al completar las cuotas.'],
-    ['¿Con qué puedo pagar?', 'Tus cuotas se cobran a tu tarjeta, y puedes cambiarla desde tu plan. Si quieres adelantar, abonas con tarjeta o con Yappy.'],
-    ['¿Qué pasa si no se puede cobrar una cuota?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día. Si el plan no se completa, te devolvemos lo que pagaste del precio y solo nos quedamos con la parte del cargo de las cuotas ya cobradas.`],
-    ['¿Puedo pagar antes?', 'Sí. Desde «Mis planes» pagas una cuota antes, abonas lo que quieras (con tarjeta o con Yappy) o pagas el saldo completo.'],
-    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos y entras a «Mis planes», sin contraseñas.']],
+    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos, sin contraseñas. ¿Un reclamo? Escríbenos desde tu plan; esto no limita tu derecho a acudir a la ACODECO.']],
 });
 on('faq', e => {
   const k = e.dataset.who || 'b';

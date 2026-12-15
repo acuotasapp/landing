@@ -28,7 +28,7 @@
 <section class="hero" id="inicio" aria-labelledby="h-hero"><div class="hero__in">
  <div class="hero__txt">
   <h1 id="h-hero">Págalo acuotas</h1>
-  <p class="hero__lead">Separa hoy lo que quieres y págalo en cuotas fijas con tu tarjeta. Sin préstamo y sin papeleo.</p>
+  <p class="hero__lead">Separa hoy lo que quieres y págalo en cuotas fijas con tu tarjeta, sin papeleo.</p>
   <div class="hero__cta"><a class="ac-btn ac-btn--accent ac-btn--lg" href="/demo/#c-tienda" data-demo>Haz una compra de prueba</a><a class="ac-btn ac-btn--ghost ac-btn--lg ac-btn--plain" href="#calculadora">Calcula tus cuotas</a></div>
   <p class="hero__note"><svg class="ac-icon ac-icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>No es un préstamo. Un solo cargo del 4 %, ya incluido en tus cuotas.</p>
  </div>
@@ -46,13 +46,11 @@
 <section class="sec" id="como" aria-labelledby="h-como"><div class="wrap">
  <h2 id="h-como">Así de fácil</h2>
  <ol class="steps steps--3">
-  <li><span class="steps__n">1</span><h3>Elige PÁGALO al pagar</h3><p>En la tienda, o en el enlace que te manda el vendedor.</p></li>
+  <li><span class="steps__n">1</span><h3>Busca este botón al pagar</h3><span class="ac-paybtn steps__pay" role="img" aria-label="Botón Págalo de aCuotas"><span>Págalo</span><img src="assets/logo-amarillo.svg" alt=""></span><p>O abre el enlace que te manda el vendedor.</p></li>
   <li><span class="steps__n">2</span><h3>Escoge cuotas y día</h3><p>Ves el total exacto antes de confirmar.</p></li>
   <li><span class="steps__n">3</span><h3>Paga la primera y listo</h3><p>Las demás se cobran solas. Te avisamos antes.</p></li>
  </ol>
- <ul class="kinds" aria-label="Qué puedes pagar a cuotas">
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-ticket"/></svg>Boletos</li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg>Productos</li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Cursos y servicios</li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg>Membresías</li>
- </ul>
+ <p class="kinds">Sirve para <svg class="ac-icon" aria-hidden="true"><use href="#i-ticket"/></svg><b>boletos</b>, <svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg><b>productos</b>, <svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg><b>cursos</b> y <svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg><b>membresías</b>.</p>
 </div></section>
 
 <section class="sec sec--soft" id="calculadora" aria-labelledby="h-calc"><div class="wrap">
@@ -72,40 +70,38 @@
 </div></section>
 
 <section class="sec" id="plan" aria-labelledby="h-plan"><div class="wrap">
- <h2 id="h-plan">Sin sorpresas</h2>
- <ul class="perks">
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-dollar"/></svg><h3>Un solo cargo del <span data-c="cargo">4 %</span></h3><p>Ya incluido en tus cuotas. No crece si te atrasas.</p></li>
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-bell"/></svg><h3>Aviso antes de cobrar</h3><p>Te escribimos <span data-c="aviso">7 y 2 días antes</span>.</p></li>
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-calendar"/></svg><h3>Adelanta cuando quieras</h3><p>Sin penalidad, desde «Mis planes».</p></li>
-  <li><svg class="ac-icon" aria-hidden="true"><use href="#i-lock"/></svg><h3>Tu tarjeta, protegida</h3><p>Tu banco verifica el primer pago.</p></li>
- </ul>
- <p class="plan__mis"><a class="ac-btn ac-btn--secondary ac-btn--plain" href="/mis-planes/">Ver Mis planes (demo)</a></p>
-</div></section>
-
-<section class="sec sec--soft" id="reglas" aria-labelledby="h-reglas"><div class="wrap">
- <h2 id="h-reglas">Si algo cambia</h2>
- <div class="rulesx">
-  <details><summary>Si cancelas o el plan no se completa</summary><p>Te devolvemos lo que pagaste del precio. Solo nos quedamos con el cargo de las cuotas ya cobradas. En los primeros <span data-c="devol">3 días hábiles</span>, te devolvemos todo.</p></details>
-  <details><summary>Si se cancela o se pospone el evento</summary><p>Si se cancela, te devolvemos el 100 %, cargo incluido. Si se pospone, mantienes tu plan o pides el 100 % en los siguientes 30 días.</p></details>
-  <details><summary>Si un cobro no pasa</summary><p>Te avisamos y reintentamos <span data-c="reint">a los 2 y a los 5 días</span>. Tienes <span data-c="gracia">7 días</span> para ponerte al día o cambiar de tarjeta.</p></details>
-  <details><summary>Los reembolsos</summary><p>En dinero, al mismo medio de pago, iniciados en <span data-c="reemb">3 días hábiles</span>. ¿Un reclamo? Escríbenos desde tu plan; esto no limita tu derecho a acudir a la ACODECO.</p></details>
+ <h2 id="h-plan">Tu plan, sin sorpresas</h2>
+ <div class="plan2">
+  <div class="plan2__card ac-card"><div class="plan2__h"><b>Mis planes</b><span>Cada carita es una cuota</span></div><div class="line__demo" id="line-demo"></div></div>
+  <ul class="plan2__notes">
+   <li><svg class="ac-icon" aria-hidden="true"><use href="#i-dollar"/></svg><div><h3>Un solo cargo del <span data-c="cargo">4 %</span></h3><p>Ya incluido en tus cuotas. No crece si te atrasas.</p></div></li>
+   <li><svg class="ac-icon" aria-hidden="true"><use href="#i-bell"/></svg><div><h3>Aviso antes de cada cobro</h3><p>Te escribimos <span data-c="aviso">7 y 2 días antes</span>.</p></div></li>
+   <li><svg class="ac-icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><h3>Adelanta cuando quieras</h3><p>Abona o paga el saldo, sin penalidad.</p></div></li>
+   <li><svg class="ac-icon" aria-hidden="true"><use href="#i-lock"/></svg><div><h3>Tu tarjeta, protegida</h3><p>Tu banco verifica el primer pago.</p></div></li>
+   <li class="plan2__cta"><a class="ac-btn ac-btn--secondary ac-btn--plain" href="/mis-planes/">Ver Mis planes (demo)</a></li>
+  </ul>
  </div>
 </div></section>
 
-<section class="sec" id="preguntas" aria-labelledby="h-faq"><div class="wrap faqw">
- <div><h2 id="h-faq">Preguntas frecuentes</h2></div>
+<section class="sec sec--soft" id="preguntas" aria-labelledby="h-faq"><div class="wrap faqw">
+ <div><h2 id="h-faq">Preguntas frecuentes</h2><p class="faq__more">Las reglas completas se muestran antes de confirmar tu plan.</p></div>
  <div class="ac-faq" id="faq" data-who="b"></div>
 </div></section>
 
+<section class="sec fin" aria-labelledby="h-fin"><div class="wrap fin__in">
+ <h2 id="h-fin">Pruébalo sin gastar un centavo</h2>
+ <a class="ac-btn ac-btn--accent ac-btn--lg" href="/demo/#c-tienda" data-demo>Haz una compra de prueba</a>
+</div></section>
+
 <section class="biz" id="comercios" aria-labelledby="h-biz"><div class="wrap biz__in">
- <div><p class="biz__k"><svg class="ac-icon" aria-hidden="true"><use href="#i-store"/></svg>¿Tienes un comercio?</p><h2 id="h-biz">Vende a cuotas en tu negocio</h2><p>Cuotas, suscripciones y cobros recurrentes, todo desde un panel.</p></div>
- <a class="ac-btn ac-btn--accent ac-btn--lg" href="/comercios/">Conoce aCuotas para comercios<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+ <div><h2 id="h-biz"><svg class="ac-icon" aria-hidden="true"><use href="#i-store"/></svg>¿Tienes un comercio?</h2><p>Vende a cuotas, con suscripciones y cobros recurrentes, todo desde un panel.</p></div>
+ <a class="ac-btn ac-btn--accent ac-btn--lg" href="/comercios/">Ver aCuotas para comercios</a>
 </div></section>
 </main>
 
 <footer class="foot"><div class="wrap foot__in">
  <div><img class="lt" src="assets/logo-azul.svg" alt="aCuotas"><img class="dk" src="assets/logo-amarillo.svg" alt=""><p>Paga a cuotas fijas con tu tarjeta. aCuotas no presta dinero.</p></div>
- <div><h2>Compradores</h2><ul><li><a href="#como">Cómo funciona</a></li><li><a href="#reglas">Si algo cambia</a></li><li><a href="/mis-planes/">Mis planes (demo)</a></li><li><a href="#reglas">Política de cancelación y devolución</a></li></ul></div>
+ <div><h2>Compradores</h2><ul><li><a href="#como">Cómo funciona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="/mis-planes/">Mis planes (demo)</a></li></ul></div>
  <div><h2>¿Vendes?</h2><ul><li><a href="/comercios/">aCuotas para comercios</a></li></ul></div>
 </div><div class="wrap foot__legal"><small>© 2026 aCuotas. aCuotas gestiona el cobro de tus cuotas para el comercio donde compras y no presta dinero. Los términos y la política de privacidad completos se muestran antes de confirmar tu plan.</small></div></footer>
 <script>window.MOODS={"principal": "M342.57 94.67C343.48 95.62 344.39 96.59 345.3 97.56C384.45 139.89 406.01 194.95 406.01 252.63C406.01 310.35 384.42 365.46 345.21 407.78C344.33 408.73 343.44 409.68 342.54 410.61C330.09 423.6 309.46 424.04 296.47 411.58C283.48 399.12 283.05 378.49 295.5 365.51C296.14 364.85 296.77 364.18 297.39 363.51C325.41 333.25 340.84 293.88 340.84 252.63C340.84 211.41 325.43 172.06 297.47 141.83C296.84 141.15 296.18 140.45 295.53 139.77C283.07 126.78 283.51 106.15 296.49 93.7C309.48 81.24 330.11 81.67 342.57 94.67ZM196.64 306.02C196.64 287.93 211.3 273.26 229.39 273.26C247.48 273.26 262.15 287.93 262.15 306.02C262.15 324.11 247.48 338.77 229.39 338.77C211.3 338.77 196.64 324.11 196.64 306.02ZM196.64 199.23C196.64 181.14 211.3 166.48 229.39 166.48C247.48 166.48 262.15 181.14 262.15 199.23C262.15 217.32 247.48 231.99 229.39 231.99C211.3 231.99 196.64 217.32 196.64 199.23ZM0 97.74L0 197.2C30.22 197.66 54.58 222.29 54.58 252.63C54.58 282.96 30.22 307.59 0 308.05L0 407.52C0 461.49 43.76 505.25 97.74 505.25L523.22 505.25C521.22 497.9 520.06 489.8 520.06 480.83C520.06 436.45 548.26 413.22 566.92 397.85C583.83 383.91 589.3 378.42 589.3 366.74C589.3 355.05 583.83 349.56 566.92 335.63C548.26 320.25 520.06 297.02 520.06 252.65C520.06 208.27 548.25 185.04 566.91 169.66C583.83 155.73 589.3 150.24 589.3 138.55C589.3 126.86 583.83 121.38 566.92 107.44C548.25 92.07 520.06 68.83 520.06 24.46C520.06 15.47 521.23 7.36 523.23 0L97.74 0C43.76 0 0 43.76 0 97.74ZM587.26 24.46C587.26 36.14 592.73 41.63 609.65 55.57C628.31 70.94 656.51 94.17 656.51 138.55C656.51 182.93 628.31 206.16 609.65 221.53C592.73 235.47 587.26 240.96 587.26 252.65C587.26 264.33 592.73 269.82 609.65 283.76C628.31 299.13 656.51 322.36 656.51 366.74C656.51 411.11 628.31 434.34 609.65 449.72C592.73 463.65 587.26 469.14 587.26 480.83C587.26 490.44 590.98 495.87 601.72 505.25L781.43 505.25C835.41 505.25 879.17 461.49 879.17 407.51L879.17 308.05C878.9 308.06 878.64 308.08 878.37 308.08C847.74 308.08 822.92 283.25 822.92 252.63C822.92 222 847.74 197.18 878.37 197.18C878.64 197.18 878.9 197.19 879.17 197.2L879.17 97.74C879.17 43.76 835.41 0 781.43 0L601.75 0C590.99 9.4 587.26 14.83 587.26 24.46Z", "guino": "M587.26 24.46C587.26 36.14 592.73 41.63 609.65 55.57C628.31 70.94 656.51 94.17 656.51 138.55C656.51 182.93 628.31 206.16 609.65 221.53C592.73 235.47 587.26 240.96 587.26 252.65C587.26 264.33 592.73 269.82 609.65 283.76C628.31 299.13 656.51 322.36 656.51 366.74C656.51 411.11 628.31 434.35 609.65 449.72C592.73 463.65 587.26 469.14 587.26 480.83C587.26 490.44 590.98 495.87 601.72 505.25L781.43 505.25C835.41 505.25 879.17 461.49 879.17 407.52L879.17 308.06C878.9 308.06 878.64 308.08 878.37 308.08C847.74 308.08 822.92 283.25 822.92 252.63C822.92 222 847.74 197.18 878.37 197.18C878.64 197.18 878.9 197.19 879.17 197.2L879.17 97.74C879.17 43.76 835.41 0 781.43 0L601.75 0C590.99 9.4 587.26 14.83 587.26 24.46ZM345.21 407.78C344.33 408.73 343.44 409.67 342.54 410.61C330.09 423.6 309.46 424.04 296.47 411.58C283.48 399.12 283.05 378.49 295.5 365.51C296.14 364.85 296.77 364.18 297.39 363.51C325.41 333.26 340.84 293.88 340.84 252.63C340.84 211.41 325.43 172.06 297.47 141.83C296.83 141.15 296.18 140.45 295.53 139.77C283.07 126.78 283.51 106.15 296.49 93.7C309.48 81.24 330.11 81.67 342.57 94.67C343.48 95.62 344.39 96.59 345.3 97.56C384.45 139.89 406.01 194.95 406.01 252.63C406.01 310.35 384.42 365.46 345.21 407.78ZM229.39 231.99C211.3 231.99 196.64 217.32 196.64 199.23C196.64 181.14 211.3 166.48 229.39 166.48C247.48 166.48 262.15 181.14 262.15 199.23C262.15 217.32 247.48 231.99 229.39 231.99ZM243.21 331.45C253.2 335.2 258.27 346.38 254.52 356.37C252.71 361.2 249.12 365.04 244.41 367.18C241.86 368.34 239.14 368.92 236.42 368.92C234.12 368.92 231.82 368.51 229.61 367.68C207.63 359.42 192.86 338.1 192.86 314.62C192.86 291.03 207.72 269.67 229.84 261.47C239.84 257.76 250.99 262.89 254.7 272.89C255.51 275.06 255.91 277.32 255.91 279.61C255.91 287.66 250.84 294.95 243.28 297.76C236.27 300.35 231.56 307.13 231.56 314.62C231.56 322.07 236.24 328.84 243.21 331.45ZM566.92 335.63C548.26 320.26 520.06 297.02 520.06 252.65C520.06 208.27 548.25 185.04 566.91 169.66C583.83 155.73 589.3 150.24 589.3 138.55C589.3 126.86 583.83 121.38 566.92 107.44C548.25 92.07 520.06 68.83 520.06 24.46C520.06 15.47 521.23 7.36 523.23 0L97.74 0C43.76 0 0 43.76 0 97.74L0 197.2C30.22 197.66 54.58 222.29 54.58 252.63C54.58 282.96 30.22 307.59 0 308.05L0 407.51C0 461.49 43.76 505.25 97.74 505.25L523.22 505.25C521.23 497.9 520.06 489.8 520.06 480.83C520.06 436.45 548.26 413.22 566.92 397.85C583.83 383.91 589.3 378.42 589.3 366.74C589.3 355.05 583.83 349.57 566.92 335.63Z", "asombro": "M587.26 24.46C587.26 36.14 592.73 41.63 609.65 55.57C628.31 70.94 656.51 94.17 656.51 138.55C656.51 182.93 628.31 206.16 609.65 221.53C592.73 235.47 587.26 240.96 587.26 252.65C587.26 264.33 592.73 269.82 609.65 283.76C628.31 299.13 656.51 322.36 656.51 366.74C656.51 411.11 628.31 434.34 609.65 449.72C592.73 463.65 587.26 469.14 587.26 480.83C587.26 490.44 590.98 495.87 601.72 505.25L781.43 505.25C835.41 505.25 879.17 461.49 879.17 407.52L879.17 308.05C878.9 308.06 878.64 308.08 878.37 308.08C847.75 308.08 822.92 283.25 822.92 252.63C822.92 222 847.75 197.18 878.37 197.18C878.64 197.18 878.9 197.19 879.17 197.2L879.17 97.74C879.17 43.76 835.41 0 781.43 0L601.75 0C590.99 9.4 587.26 14.83 587.26 24.46ZM331.97 398.84C317.77 402.01 304.3 391.09 304.3 376.54L304.3 128.45C304.3 113.89 317.77 102.98 331.97 106.14C399.04 121.09 449.19 180.92 449.19 252.49C449.19 324.07 399.04 383.9 331.97 398.84ZM229.39 231.99C211.3 231.99 196.64 217.32 196.64 199.23C196.64 181.14 211.3 166.48 229.39 166.48C247.48 166.48 262.15 181.14 262.15 199.23C262.15 217.32 247.48 231.99 229.39 231.99ZM229.39 338.77C211.3 338.77 196.64 324.11 196.64 306.02C196.64 287.93 211.3 273.26 229.39 273.26C247.48 273.26 262.15 287.93 262.15 306.02C262.15 324.11 247.48 338.77 229.39 338.77ZM566.92 335.63C548.26 320.25 520.06 297.02 520.06 252.65C520.06 208.27 548.26 185.04 566.91 169.66C583.83 155.73 589.3 150.24 589.3 138.55C589.3 126.86 583.83 121.38 566.92 107.44C548.26 92.07 520.06 68.84 520.06 24.46C520.06 15.47 521.23 7.36 523.23 0L97.74 0C43.76 0 0 43.76 0 97.74L0 197.2C30.22 197.66 54.58 222.29 54.58 252.63C54.58 282.96 30.22 307.59 0 308.05L0 407.51C0 461.49 43.76 505.25 97.74 505.25L523.22 505.25C521.23 497.9 520.06 489.8 520.06 480.83C520.06 436.45 548.26 413.22 566.92 397.85C583.83 383.91 589.3 378.42 589.3 366.74C589.3 355.05 583.83 349.56 566.92 335.63Z", "triste": "M368.28 410.61C367.36 409.65 366.45 408.69 365.55 407.72C326.4 365.39 304.84 310.32 304.84 252.65C304.84 194.92 326.43 139.82 365.64 97.49C366.51 96.55 367.4 95.6 368.3 94.66C380.76 81.67 401.39 81.24 414.38 93.7C427.37 106.15 427.8 126.78 415.34 139.77C414.71 140.43 414.08 141.1 413.46 141.77C385.44 172.02 370.01 211.39 370.01 252.65C370.01 293.87 385.41 333.22 413.38 363.45C414.01 364.13 414.66 364.82 415.32 365.51C427.78 378.5 427.34 399.12 414.35 411.58C401.36 424.04 380.74 423.6 368.28 410.61ZM196.64 306.02C196.64 287.93 211.3 273.26 229.39 273.26C247.48 273.26 262.15 287.93 262.15 306.02C262.15 324.11 247.48 338.77 229.39 338.77C211.3 338.77 196.64 324.11 196.64 306.02ZM196.64 199.23C196.64 181.14 211.3 166.48 229.39 166.48C247.48 166.48 262.15 181.14 262.15 199.23C262.15 217.32 247.48 231.99 229.39 231.99C211.3 231.99 196.64 217.32 196.64 199.23ZM0 97.74L0 197.2C30.22 197.66 54.58 222.29 54.58 252.63C54.58 282.96 30.22 307.59 0 308.05L0 407.51C0 461.49 43.76 505.25 97.74 505.25L523.22 505.25C521.23 497.9 520.06 489.8 520.06 480.83C520.06 436.45 548.26 413.22 566.92 397.85C583.83 383.91 589.3 378.42 589.3 366.74C589.3 355.05 583.83 349.56 566.92 335.63C548.26 320.25 520.06 297.02 520.06 252.65C520.06 208.27 548.26 185.04 566.91 169.66C583.83 155.73 589.3 150.24 589.3 138.55C589.3 126.86 583.83 121.38 566.92 107.44C548.26 92.07 520.06 68.84 520.06 24.46C520.06 15.47 521.23 7.36 523.23 0L97.74 0C43.76 0 0 43.76 0 97.74ZM587.26 24.46C587.26 36.14 592.73 41.63 609.65 55.57C628.31 70.94 656.51 94.17 656.51 138.55C656.51 182.93 628.31 206.16 609.65 221.53C592.73 235.47 587.26 240.96 587.26 252.65C587.26 264.33 592.73 269.82 609.65 283.76C628.31 299.13 656.51 322.36 656.51 366.74C656.51 411.11 628.31 434.34 609.65 449.72C592.73 463.65 587.26 469.14 587.26 480.83C587.26 490.44 590.98 495.87 601.72 505.25L781.43 505.25C835.41 505.25 879.17 461.49 879.17 407.52L879.17 308.05C878.9 308.06 878.64 308.08 878.37 308.08C847.75 308.08 822.92 283.25 822.92 252.63C822.92 222 847.75 197.18 878.37 197.18C878.64 197.18 878.9 197.19 879.17 197.2L879.17 97.74C879.17 43.76 835.41 0 781.43 0L601.75 0C590.99 9.4 587.26 14.83 587.26 24.46Z"};</script>
