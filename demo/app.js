@@ -191,7 +191,7 @@ const arrancar = async () => { if (PROD) return arrancarProd();  /* 78-prod.js *
 
 
 /* Reiniciar: el servidor vuelve a la semilla (POST /v1/demo/reinicio). Lo de este equipo (filtros, sesión) también se borra. */
-const reiniciar = () => servidor('POST', '/v1/demo/reinicio', {}, r => { Object.assign(S, UI0()); API.comprador = null; if (!r.toast) toast('Demo reiniciada', 'Volvieron los datos iniciales para todos.'); go('c-tienda'); });
+const reiniciar = () => servidor('POST', '/v1/demo/reinicio', {}, r => { Object.assign(S, UI0()); API.comprador = null; if (!r.toast) toast('Demo reiniciada', 'Volvieron los datos iniciales en este navegador.'); go('c-tienda'); });
 
 
 /* En producción el servidor ya manda solo los planes del comprador (GET /v1/mis/estado). */
@@ -508,10 +508,10 @@ const validarDatos = () => { const b = S.draft.b || {}, er = {};
   S.draft.be = er; return !Object.keys(er).length; };
 
 V['c-verificar'] = () => { const o = S.order; if (!o) return V['c-tienda']();
-  return header('') + `<main class="ac-site"><div class="p-one u-center"><div class="ac-card ac-stack"><div class="ac-card__head"><h1 class="u-h2">Verificación de tu banco</h1>${badge('info', 'shield', 'Paso simulado')}</div><p>Tu banco te pide confirmar la primera cuota a ${escSP(o.merchant)}. En la versión real, esta pantalla la muestra el banco, no aCuotas.</p>${kv([['Compra', esc(o.title)], ['Monto', usd(S.draft.hoyPagas || o.price)], ['Tarjeta', 'Visa terminada en 4242']])}<div class="p-row"><button class="ac-btn ac-btn--primary" type="button" data-act="confirmar">Aprobar el pago</button><button class="ac-btn ac-btn--secondary ac-btn--plain" type="button" data-act="rechazar">Simular un rechazo</button></div><p class="ac-help">El plan solo se crea cuando el servidor confirma que el pago pasó.</p></div></div></main>`; };
+  return header('') + `<main class="ac-site"><div class="p-one u-center"><div class="ac-card ac-stack"><div class="ac-card__head"><h1 class="u-h2">Verificación de tu banco</h1>${badge('info', 'shield', 'Paso simulado')}</div><p>Tu banco te pide confirmar la primera cuota a ${escSP(o.merchant)}. En la versión real, esta pantalla la muestra el banco, no aCuotas.</p>${kv([['Compra', esc(o.title)], ['Monto', usd(S.draft.hoyPagas || o.price)], ['Tarjeta', 'Visa terminada en 4242']])}<div class="p-row"><button class="ac-btn ac-btn--primary" type="button" data-act="confirmar">Aprobar el pago</button><button class="ac-btn ac-btn--secondary ac-btn--plain" type="button" data-act="rechazar">Simular un rechazo</button></div><p class="ac-help">El plan solo se crea cuando se confirma que el pago pasó.</p></div></div></main>`; };
 
 V['c-listo'] = () => { const p = plan(S.lastNew); if (!p) return V['c-planes']();
-  return header('') + `<main class="ac-site"><div class="ac-empty">${mascot('guino')}<div><h1 class="ac-empty__title">¡Qué éxito!</h1><p>${sub(p) ? `Tu suscripción quedó activa. Pagaste ${usd(p.price)} de ${esc(p.title)}. El próximo cobro es el ${largo(p.next)}.` : `Tu plan quedó confirmado. Pagaste ${usd(montoCobro(p, 0))}: la primera cuota de ${usd(p.cuotas[0].m)} y ${usd(cgOf(p, 0))} del cargo por servicio de cuotas, que va repartido en cada cuota. La próxima cuota se cobra el ${largo(p.cuotas[1].f)}.`}</p><p class="ac-help">Te enviamos el comprobante y el calendario a tu correo.</p></div>
+  return header('') + `<main class="ac-site"><div class="ac-empty">${mascot('guino')}<div><h1 class="ac-empty__title">¡Listo!</h1><p>${sub(p) ? `Tu suscripción quedó activa. Pagaste ${usd(p.price)} de ${esc(p.title)}. El próximo cobro es el ${largo(p.next)}.` : `Tu plan quedó confirmado. Pagaste ${usd(montoCobro(p, 0))}: la primera cuota de ${usd(p.cuotas[0].m)} y ${usd(cgOf(p, 0))} del cargo por servicio de cuotas, que va repartido en cada cuota. La próxima cuota se cobra el ${largo(p.cuotas[1].f)}.`}</p><p class="ac-help">Te enviamos el comprobante y el calendario a tu correo (en la demo no se envía nada).</p></div>
   ${PROD ? listoProd(p) : `<div class="p-row"><a class="ac-btn ac-btn--primary" href="#c-plan" data-sel="${p.id}">${sub(p) ? 'Ver mi suscripción' : 'Ver mi plan'}</a><a class="ac-btn ac-btn--secondary ac-btn--plain" href="#m-planes" data-act="ver-comercio" data-id="${p.id}">Verlo como ${esc(p.merchant)}</a></div>`}</div></main>`; };
 
 V['c-enlace'] = () => { const c = (S.f.cod || '').toUpperCase(), l = c ? S.links.find(x => x.id === c) : null, st = l ? estLink(l) : '';
@@ -1086,7 +1086,7 @@ const pagosBadge = m => modoPagos(m) === 'prueba' ? badge('warning', 'alert', 'P
 const cintaPagos = ops => { let prueba;
   if (ops) { const d = usar('/v1/interno/sistema', 60000).data; if (!d) return ''; prueba = !d.rieles_reales; }
   else { const m = comercio(); if (!m) return ''; const d = usar('/v1/publico/condiciones?comercio=' + enc(m.name), 60000).data; prueba = d && d.pagos ? d.pagos.modo !== 'real' : modoPagos(m) === 'prueba'; }
-  return prueba ? `<div class="p-cinta-panel" role="status">${ic('alert', 1)}<span><b>Pagos de prueba:</b> no se mueve dinero real.${ops ? ' Los rieles reales están apagados en el servidor.' : ''}</span></div>` : ''; };
+  return prueba ? `<div class="p-cinta-panel" role="status">${ic('alert', 1)}<span><b>Pagos de prueba:</b> no se mueve dinero real.${ops ? ' Los rieles reales están apagados.' : ''}</span></div>` : ''; };
 /* ---------- Cuenta en revisión o suspendida ----------
    Mientras operación no activa el comercio (st «alta») o si lo suspendió, no se cobra: se dice arriba de Resumen, Cuenta y Enlaces,
    y no se crean ni se comparten enlaces. «Falta» sale del servidor (falta / pendientes / activacion.falta) o de lo que se sabe aquí. */

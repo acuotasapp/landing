@@ -10,7 +10,7 @@
   capa.innerHTML = '<div class="py-carga__in"><img src="assets/sonrisaAzul.svg" alt="" width="72" height="72"><b>Preparando la demo…</b><span>La primera vez tarda unos segundos. Todo corre en tu navegador: los datos y los cobros son de prueba, y nada se cobra de verdad.</span><i aria-hidden="true"></i></div>';
   const est = document.createElement('style');
   est.textContent = '.py-carga{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg,#fffdf7) 94%,transparent);font-family:var(--font-sans,system-ui,sans-serif)}.py-carga__in{display:grid;justify-items:center;gap:10px;max-width:340px;text-align:center;color:var(--ink,#182058)}.py-carga b{font-size:20px}.py-carga span{font-size:15px;line-height:22px;color:var(--ink-secondary,#454b6f)}.py-carga i{width:160px;height:6px;border-radius:3px;background:var(--border,#e4e3dc);overflow:hidden;position:relative}.py-carga i:after{content:"";position:absolute;inset:0;width:40%;border-radius:3px;background:var(--primary,#006ff9);animation:pyc 1.1s ease-in-out infinite}@keyframes pyc{0%{left:-40%}100%{left:100%}}@media (prefers-reduced-motion:reduce){.py-carga i:after{animation:none;width:100%}}.py-carga.is-error i{display:none}.py-carga__re{margin:10px 8px 0 0;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--primary,#006ff9);color:#fff;font:700 15px/1 var(--font-sans,system-ui,sans-serif);cursor:pointer}.py-carga a{color:var(--link,#0060db)}';
-  const poner = () => { document.head.appendChild(est); document.body.appendChild(capa); };
+  const poner = () => { document.head.appendChild(est); [].forEach.call(document.body.children, x => { if (!x.inert) { x.inert = true; x.setAttribute('data-py-inert', ''); } }); document.body.appendChild(capa); };
   if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
 
   /* Los datos viven en /datos (archivos del motor) y se copian a localStorage tras cada cambio.
@@ -27,6 +27,7 @@
 
   const listo = (async () => {
     if (typeof WebAssembly !== 'object') { const e = new Error('sin WebAssembly'); e.tipo = 'navegador'; throw e; }
+    const rw = await fetchReal(PY + 'pyodide.asm.wasm', {method: 'HEAD'}).catch(() => null); if (!rw || !rw.ok) throw new Error('pyodide.asm.wasm no disponible');
     const {loadPyodide} = await import(PY + 'pyodide.mjs');
     const py = await loadPyodide({indexURL: PY});
     const rz = await fetchReal(PY + 'acuotas.zip'); if (!rz.ok) throw new Error('acuotas.zip ' + rz.status);
@@ -56,8 +57,13 @@ def llamar(metodo, ruta, query, cuerpo, enc):
     capa.querySelector('b').textContent = nav ? 'Este navegador no puede abrir la demo' : 'La demo no terminó de cargar';
     capa.querySelector('span').innerHTML = nav ? 'Prueba con la versión más reciente de Chrome, Safari, Edge o Firefox. <a href="/">Volver a acuotasapp.com</a>'
       : 'Revisa tu conexión a internet e inténtalo otra vez. <br><button type="button" class="py-carga__re">Reintentar</button> <a href="/">Volver a acuotasapp.com</a>';
-    const re = capa.querySelector('.py-carga__re'); if (re) re.addEventListener('click', () => location.reload()); };
-  Promise.race([listo, tope]).catch(fallo);
+    const re = capa.querySelector('.py-carga__re'); if (re) { re.addEventListener('click', () => location.reload()); re.focus(); } };
+  /* Pyodide a veces no rechaza su promesa si se corta la descarga del wasm: se escucha el error suelto mientras carga. */
+  let cargado = false, ya = false; const fallo1 = e => { if (ya || cargado) return; ya = true; fallo(e); };
+  listo.then(() => { cargado = true; document.querySelectorAll('[data-py-inert]').forEach(x => { x.inert = false; x.removeAttribute('data-py-inert'); }); }, () => {});
+  const suelto = ev => { if (cargado) return; const m = String((ev.reason && ev.reason.message) || ev.message || ''); if (/fetch|wasm|WebAssembly|network/i.test(m)) fallo1(ev.reason || new Error(m)); };
+  window.addEventListener('unhandledrejection', suelto); window.addEventListener('error', suelto);
+  Promise.race([listo, tope]).catch(fallo1);
 
   window.fetch = async (input, init) => {
     const req = typeof input === 'string' || input instanceof URL ? null : input;

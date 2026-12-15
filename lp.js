@@ -2,7 +2,7 @@
 const M = window.MOODS || {};
 const MAX = 8;
 /* Condiciones públicas. Respaldo local: las mismas que da GET /v1/publico/condiciones (solo lo del comprador). */
-const C = {cargo: 0.04, cuotas: {evento: [2, 3, 4], producto: [2, 3, 4, 5, 6], servicio: [2, 3, 4, 5, 6], suscripcion: []}, precio: {min: 5, max: 5000},
+const C = {cargo: 0.04, cuotas: {evento: [2, 3, 4], producto: [2, 3, 4, 6], servicio: [2, 3, 4, 6], suscripcion: []}, precio: {min: 5, max: 5000},
   aviso: [7, 2], reint: [2, 5], ultima: 37, corte: 30, gracia: 7, devol: 3, reemb: 3, fuente: 'local'};
 
 const $ = id => document.getElementById(id);
@@ -140,12 +140,14 @@ on('calc', form => {
     $('o-moods').innerHTML = moods(states(n, 0), n + ' cuotas, la primera se paga hoy');
     $('o-dl').innerHTML = dl([['Precio de contado', usd(P)], [`Cargo por servicio de cuotas, ${pc(C.cargo)} %`, usd(cargo)], ['Total de tu plan', usd(total), 1], ['Hoy pagas', 'Cuota 1 · ' + usd(q)]]);
   };
-  typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.type = b.dataset.t; calc(); } });
+  typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const antes = st.type === 'suscripcion', ahora = b.dataset.t === 'suscripcion';
+    if (antes !== ahora) { st.p = ahora ? 29 : 180; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); }
+    st.type = b.dataset.t; const nota = $('calc-nota'); if (nota) nota.hidden = ahora; calc(); });
   nSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.n = +b.dataset.n; calc(); } });
   const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
-  const avisoP = msg => { const i = $('c-price'), e = $('c-price-err'); i.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (e) { e.textContent = msg || ''; e.hidden = !msg; } };
+  const avisoP = (msg, info) => { const i = $('c-price'), e = $('c-price-err'); i.setAttribute('aria-invalid', msg && !info ? 'true' : 'false'); if (e) { e.textContent = msg || ''; e.hidden = !msg; e.dataset.t = info ? 'info' : 'err'; } };
   const setP = (v, from) => { const x = typeof v === 'number' ? v : leer(v), lo = C.precio.min, hi = C.precio.max;
-    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; avisoP(''); calc(); } return; }
+    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
     avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
   $('c-range').min = C.precio.min; $('c-range').max = C.precio.max;
   $('c-range').addEventListener('input', e => setP(+e.target.value, 'r'));
@@ -156,7 +158,7 @@ on('calc', form => {
 
 /* Ejemplos de precio */
 on('price-ex-b', e => { const pintar = () => { const P = 18000, cg = Math.round(P * C.cargo);
-  e.innerHTML = `<h3>Ejemplo: 2 entradas de $180 en 3 cuotas</h3><dl>${dl([['Cada cuota', `${usd(P / 3)} + ${usd(Math.floor(cg / 3))} de cargo`], ['Cuota completa', usd(Math.floor((P + cg) / 3))], ['Pagas en total', usd(P + cg), 1]])}</dl>`; };
+  e.innerHTML = `<h3>Ejemplo: 2 entradas por $180 en total, en 3 cuotas</h3><dl>${dl([['Cada cuota', `${usd(P / 3)} + ${usd(Math.floor(cg / 3))} de cargo`], ['Cuota completa', usd(Math.floor((P + cg) / 3))], ['Pagas en total', usd(P + cg), 1]])}</dl>`; };
   pintar(); repintar.push(pintar); });
 
 
@@ -214,7 +216,7 @@ pedir('GET', '/v1/publico/condiciones').then(j => { if (!j || typeof j !== 'obje
 on('top', top => {
   const mb = top.querySelector('.top__menu');
   const setOpen = o => { top.classList.toggle('is-open', o); mb.setAttribute('aria-expanded', o); };
-  mb.addEventListener('click', () => setOpen(!top.classList.contains('is-open')));
+  mb.addEventListener('click', () => { const o = !top.classList.contains('is-open'); setOpen(o); if (o) { const a = top.querySelector('.top__nav a'); if (a) a.focus(); } });
   top.querySelectorAll('.top__nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('is-open')) { setOpen(false); mb.focus(); } });
   document.addEventListener('click', e => { if (top.classList.contains('is-open') && !top.contains(e.target)) setOpen(false); });
@@ -222,8 +224,7 @@ on('top', top => {
 }
 
 /* Precarga de la demo (motor en el navegador) cuando el visitante se acerca a un botón que lleva a ella. */
-(() => { let hecho = false; const pre = () => { if (hecho) return; hecho = true;
+(() => { let hecho = false; const pre = () => { const c = navigator.connection; if (hecho || (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')))) return; hecho = true;
   ['/demo/py/pyodide.asm.wasm', '/demo/py/python_stdlib.zip', '/demo/py/pyodide.asm.mjs', '/demo/py/pyodide.mjs', '/demo/py/acuotas.zip', '/demo/app.js'].forEach(h => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); }); };
   document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"], a[href="/mis-planes/"], a[href="/comercio/"]')) pre(); }, {passive: true});
-  document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"], a[href="/mis-planes/"], a[href="/comercio/"]')) pre(); }, {passive: true});
   document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"]')) pre(); }); })();
