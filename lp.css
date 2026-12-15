@@ -540,3 +540,8 @@ p,li,dd{text-wrap:pretty}
 @media (max-width:719px){.calc__side{order:-1}}
 .calc__side{align-self:start}
 .fin h2,.biz h2{font-size:clamp(24px,3vw,34px);line-height:1.15}
+/* Ciclo 2 */
+@media (max-width:760px){.steps--3 li>:not(.steps__n){grid-column:2}.steps--3 .steps__n{grid-row:1 / -1}}
+.calc__side.is-stale .calc__big,.calc__side.is-stale .calc__dl,.calc__side.is-stale .ac-moods{opacity:.35;transition:opacity .2s}
+@media (min-width:720px){.calc__side{align-self:stretch;display:flex;flex-direction:column;justify-content:center}}
+.biz .ac-btn--ghost{color:#fff;border-color:#ffffffaa}

@@ -147,11 +147,12 @@ on('calc', form => {
   const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
   const avisoP = (msg, info) => { const i = $('c-price'), e = $('c-price-err'); i.setAttribute('aria-invalid', msg && !info ? 'true' : 'false'); if (e) { e.textContent = msg || ''; e.hidden = !msg; e.dataset.t = info ? 'info' : 'err'; } };
   const setP = (v, from) => { const x = typeof v === 'number' ? v : leer(v), lo = C.precio.min, hi = C.precio.max;
-    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
-    avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
+    const lado = document.querySelector('.calc__side'), viejo = on => { if (lado) { lado.classList.toggle('is-stale', on); lado.setAttribute('aria-busy', String(on)); } };
+    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); viejo(from === 'i'); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
+    viejo(false); avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
   $('c-range').min = C.precio.min; $('c-range').max = C.precio.max;
   $('c-range').addEventListener('input', e => { st.tocado = true; setP(+e.target.value, 'r'); });
-  $('c-price').addEventListener('input', e => { st.tocado = true; if (e.target.value !== '') setP(e.target.value, 'i'); });
+  $('c-price').addEventListener('input', e => { st.tocado = true; setP(e.target.value, 'i'); });
   $('c-price').addEventListener('change', e => setP(e.target.value));
   calc(); repintar.push(calc);
 });
@@ -175,10 +176,10 @@ on('panel-rows', e => e.innerHTML = [
 const FAQ = () => ({
   b: [['¿aCuotas me presta dinero?', 'No. aCuotas cobra tus cuotas para el comercio donde compras. No hay préstamo ni papeleo, y ves el total exacto antes de confirmar.'],
     ['¿Qué pasa si un cobro no pasa?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día o cambiar de tarjeta desde tu plan.`],
-    ['¿Y si cancelo o el plan no se completa?', `Te devolvemos lo que pagaste del precio, en dinero y a la misma tarjeta. Solo nos quedamos con el cargo de las cuotas ya cobradas. En los primeros ${C.devol} días hábiles, te devolvemos todo.`],
+    ['¿Y si cancelo o el plan no se completa?', `Te devolvemos lo que pagaste del precio, en dinero y a la misma tarjeta. Solo nos quedamos con el cargo de las cuotas ya cobradas. En los primeros ${C.devol} días hábiles, te devolvemos todo. ¿Un reclamo? Escríbenos desde tu plan; esto no limita tu derecho a acudir a la ACODECO.`],
     ['¿Y si se cancela o se pospone el evento?', 'Si se cancela, te devolvemos el 100 %, cargo incluido. Si se pospone, mantienes tu plan con la nueva fecha o pides el 100 % en los siguientes 30 días.'],
     ['¿Cuándo recibo lo que compré?', 'Tu plan te lo dice antes de confirmar. Un boleto, por ejemplo, te llega al completar las cuotas.'],
-    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos, sin contraseñas. ¿Un reclamo? Escríbenos desde tu plan; esto no limita tu derecho a acudir a la ACODECO.']],
+    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos, sin contraseñas.']],
 });
 on('faq', e => {
   const k = e.dataset.who || 'b';

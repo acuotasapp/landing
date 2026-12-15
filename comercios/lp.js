@@ -122,7 +122,7 @@ on('calc', form => {
       if (num(k.tarifa_pct) != null) T.fee = k.tarifa_pct; if (num(k.itbms_pct) != null) T.itbms = k.itbms_pct; llenar();
       $('o-big').innerHTML = `${usd(neto)} <small>${sub ? 'neto al mes' : 'neto por cuota'}</small>`;
       $('o-dl').innerHTML = dl(sub || netoT == null ? [['Cobro del mes', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)]]
-        : [['Cuota sin el cargo del 4 %', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(netoT), 1]]);
+        : [['Tu precio por cuota', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(netoT), 1]]);
       return true; }
     const P = cents(num(r.precio) != null ? r.precio : st.p), cargo = cents(r.cargo), total = cents(r.total), cs = Array.isArray(r.cuotas) ? r.cuotas.map(x => cents(typeof x === 'object' ? (num(x.monto) != null ? x.monto : num(x.m) != null && num(x.cg) != null ? x.m + x.cg : x.m) : x)) : null;
     if (sub) { if (P == null) return false; $('o-big').innerHTML = `${usd(P)} <small>al mes</small>`;
@@ -148,7 +148,7 @@ on('calc', form => {
       const base = Math.floor(P / n), fee = Math.round(base * T.fee), itb = Math.round(fee * T.itbms), ult = P - base * (n - 1), feeU = Math.round(ult * T.fee), feeT = fee * (n - 1) + feeU, itbT = itb * (n - 1) + Math.round(feeU * T.itbms); /* la tarifa se congela en cada cobro: el neto del plan es la suma de cada cuota */
       $('o-big').innerHTML = `${usd(base - fee - itb)} <small>${sub ? 'neto al mes' : 'neto por cuota'}</small>`;
       $('o-dl').innerHTML = dl(sub ? [['Cobro del mes', usd(P)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)]]
-        : [['Cuota sin el cargo del 4 %', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(P - feeT - itbT), 1]]);
+        : [['Tu precio por cuota', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(P - feeT - itbT), 1]]);
       return;
     }
     const cargo = sub ? 0 : Math.round(P * C.cargo), total = P + cargo, q = Math.floor(total / n), qLast = total - q * (n - 1);
@@ -168,11 +168,12 @@ on('calc', form => {
   const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
   const avisoP = (msg, info) => { const i = $('c-price'), e = $('c-price-err'); i.setAttribute('aria-invalid', msg && !info ? 'true' : 'false'); if (e) { e.textContent = msg || ''; e.hidden = !msg; e.dataset.t = info ? 'info' : 'err'; } };
   const setP = (v, from) => { const x = typeof v === 'number' ? v : leer(v), lo = C.precio.min, hi = C.precio.max;
-    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
-    avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
+    const lado = document.querySelector('.calc__side'), viejo = on => { if (lado) { lado.classList.toggle('is-stale', on); lado.setAttribute('aria-busy', String(on)); } };
+    if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); viejo(from === 'i'); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
+    viejo(false); avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
   $('c-range').min = C.precio.min; $('c-range').max = C.precio.max;
   $('c-range').addEventListener('input', e => { st.tocado = true; setP(+e.target.value, 'r'); });
-  $('c-price').addEventListener('input', e => { st.tocado = true; if (e.target.value !== '') setP(e.target.value, 'i'); });
+  $('c-price').addEventListener('input', e => { st.tocado = true; setP(e.target.value, 'i'); });
   $('c-price').addEventListener('change', e => setP(e.target.value));
   calc(); repintar.push(calc);
 });
@@ -219,10 +220,10 @@ on('faq', e => {
 on('sol', form => {
   const msg = $('sol-msg'), btn = form.querySelector('button[type=submit]');
   const aviso = (t, err) => { msg.hidden = false; msg.textContent = t; if (err) msg.dataset.t = 'err'; else delete msg.dataset.t; };
-  const reglas = {nombre: v => v.length >= 3, negocio: v => v.length >= 2, correo: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), telefono: v => v.replace(/\D/g, '').length >= 7};
+  const reglas = {tipo: v => !!v, nombre: v => v.length >= 3, negocio: v => v.length >= 2, correo: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), telefono: v => v.replace(/\D/g, '').length >= 7};
   form.addEventListener('submit', e => { e.preventDefault();
     const d = {}; ['nombre', 'negocio', 'ruc', 'tipo', 'correo', 'telefono'].forEach(k => { d[k] = (form.elements[k].value || '').trim(); });
-    const NOM = {nombre: 'tu nombre', negocio: 'el negocio', correo: 'el correo', telefono: 'el teléfono'}, malos = [];
+    const NOM = {tipo: 'qué vendes', nombre: 'tu nombre', negocio: 'el negocio', correo: 'el correo', telefono: 'el teléfono'}, malos = [];
     Object.keys(reglas).forEach(k => { const ok = reglas[k](d[k]), el = form.elements[k], er = document.getElementById('s-' + (k === 'telefono' ? 'tel' : k) + '-e'); el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (er) er.hidden = ok; if (!ok) malos.push(k); });
     if (malos.length) { aviso('Revisa ' + malos.map(k => NOM[k]).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.', 1); form.elements[malos[0]].focus(); return; }
     if (window.ACUOTAS_ESTATICO) { const K = window.ACUOTAS_CONTACTO || {}, txt = 'Hola, quiero vender a cuotas con aCuotas.\nNombre: ' + d.nombre + '\nNegocio: ' + d.negocio + (d.ruc ? '\nRUC: ' + d.ruc : '') + (d.tipo ? '\nQué vendo: ' + d.tipo : '') + '\nCorreo: ' + d.correo + '\nTeléfono: ' + d.telefono;
@@ -280,7 +281,7 @@ on('top', top => {
   const mq = matchMedia('(max-width:820px)');
   const activar = i => { links.forEach((a, j) => { a.setAttribute('aria-selected', String(i === j)); a.tabIndex = i === j ? 0 : -1; }); arts.forEach((x, j) => x && x.classList.toggle('is-on', i === j)); };
   const modo = () => { cont.classList.toggle('prs--tabs', mq.matches); nav.querySelector('ul').setAttribute('role', mq.matches ? 'tablist' : 'list');
-    links.forEach((a, j) => { if (mq.matches) { a.setAttribute('role', 'tab'); a.setAttribute('aria-controls', arts[j] && arts[j].id); } else { a.removeAttribute('role'); a.removeAttribute('aria-selected'); a.removeAttribute('aria-controls'); a.tabIndex = 0; } });
+    links.forEach((a, j) => { if (!a.id) a.id = 'tab-' + (arts[j] && arts[j].id); const p = arts[j]; if (mq.matches) { a.setAttribute('role', 'tab'); a.setAttribute('aria-controls', p && p.id); if (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', a.id); } } else { a.removeAttribute('role'); a.removeAttribute('aria-selected'); a.removeAttribute('aria-controls'); a.tabIndex = 0; if (p) { p.removeAttribute('role'); p.setAttribute('aria-labelledby', p.querySelector('h3') ? p.querySelector('h3').id : ''); } } });
     if (mq.matches) { const h = links.findIndex(a => a.getAttribute('href') === location.hash); activar(h < 0 ? 0 : h); } };
   links.forEach((a, i) => { a.addEventListener('click', e => { if (!mq.matches) return; e.preventDefault(); activar(i); });
     a.addEventListener('keydown', e => { if (!mq.matches || !/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + links.length) % links.length; activar(n); links[n].focus(); }); });

@@ -499,3 +499,10 @@ p,li,dd{text-wrap:pretty}
 @media (max-width:719px){.calc__side{order:-1}}
 #tarifa .prices{grid-template-columns:minmax(0,1fr);max-width:none}
 @media (min-width:900px){#tarifa .price--m{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:48px;align-items:center}#tarifa .price--m .price__k{grid-column:1 / -1}#tarifa .price--m .price__n{grid-row:2 / 4}#tarifa .price--m ul{grid-column:2}}
+/* Ciclo 2 */
+.calc__side.is-stale .calc__big,.calc__side.is-stale .calc__dl{opacity:.35;transition:opacity .2s}
+@media (min-width:720px){.calc__side{align-self:stretch;display:flex;flex-direction:column;justify-content:center}}
+.calc__k small{display:block;font:500 13px/18px var(--font-sans);text-transform:none;letter-spacing:0;opacity:.85}
+.start__card .ac-error{color:#7a0f0f;font-weight:600}
+.biz--soft{background:var(--surface-sunken,#f3f2ec)}
+.cta .ac-btn--ghost{color:#fff;border-color:#ffffffaa}
