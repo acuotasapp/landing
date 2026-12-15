@@ -19,7 +19,6 @@
   <li><a href="#tipos">Qué vender</a></li>
   <li><a href="#tarifa">Tarifa</a></li>
   <li><a href="#preguntas">Preguntas</a></li>
-  <li class="top__only-m"><a href="#empezar">Quiero vender a cuotas</a></li>
  </ul></nav>
  <a class="ac-btn ac-btn--primary ac-btn--sm ac-btn--plain top__cta" href="#empezar"><span class="top__cta-l">Quiero vender a cuotas</span><span class="top__cta-s">Empezar</span></a>
  <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg class="ac-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -74,11 +73,12 @@
  <ol class="od__steps"><li class="done"><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Compra confirmada</span></li><li class="now"><svg class="ac-icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Pagando · 2 de 6</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-box"/></svg><span>Entrega al completar</span></li></ol></div></div></article>
 <article class="pr pr--servicio" id="p-servicio" aria-labelledby="h-p-servicio">
  <div class="pr__txt"><h3 id="h-p-servicio" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Matrículas llenas y cobradas a tiempo</h3><p class="pr__ex">Cursos, salud, talleres, viajes</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cobra matrículas, tratamientos y paquetes por partes</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tú defines las cuotas y fechas de cada servicio</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Sin perseguir pagos a tus alumnos o pacientes</span></li></ul><a class="pr__cta" href="/demo/?tienda=Academia+Lumen#m-productos" data-demo>Ver un servicio en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
- <div class="pr__art"><div class="mk mk--course" role="img" aria-label="Ejemplo: calendario de un curso de inglés con la primera clase y las siguientes">
+ <div class="pr__art"><div class="mk mk--course" role="img" aria-label="Ejemplo: curso de inglés con sus clases y la matrícula en 3 cuotas de 104 dólares, 2 pagadas">
  <div class="cs__head"><b>Curso de Inglés · Nivel 2</b><small>Empieza el lun 1 feb · 12 semanas</small></div>
  <div class="cs__cal" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
  <b class="cs__mes">ene</b><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i><b class="cs__mes">feb</b><i class="cs-s">1</i><i class="">2</i><i class="cs-c">3</i><i class="">4</i><i class="cs-c">5</i><i class="">6</i><i class="">7</i></div>
- <div class="cs__leg"><span><i class="cs-s"></i>Primera clase</span><span><i class="cs-c"></i>Clases</span></div></div></div></article>
+ <div class="cs__leg"><span><i class="cs-s"></i>Primera clase</span><span><i class="cs-c"></i>Clases</span></div>
+ <div class="cs__pay"><span class="cs__pay-k">Matrícula · 3 cuotas de $104.00</span><ol><li class="ok">14 dic<small>1.ª · pagada</small></li><li class="ok">30 dic<small>2.ª · pagada</small></li><li class="nx">15 ene<small>3.ª · próxima</small></li></ol></div></div></div></article>
 <article class="pr pr--suscripcion pr--rev" id="p-suscripcion" aria-labelledby="h-p-suscripcion">
  <div class="pr__txt"><h3 id="h-p-suscripcion" class="pr__h"><svg class="ac-icon" aria-hidden="true"><use href="#i-repeat"/></svg>Ingreso fijo cada mes</h3><p class="pr__ex">Gimnasios, membresías, clases mensuales</p><ul class="pr__list"><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cobro mensual automático a la tarjeta del cliente</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Reintentos solos si una tarjeta falla</span></li><li><svg class="ac-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tus clientes pausan o cancelan desde su plan, sin llamarte</span></li></ul><a class="pr__cta" href="/demo/?tienda=Gimnasio+Pulso#m-planes" data-demo>Ver suscripciones en el panel<svg class="ac-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
  <div class="pr__art"><div class="mk mk--member" role="img" aria-label="Ejemplo: membresía de gimnasio de 29 dólares al mes, cobrada sola cada mes">
@@ -95,7 +95,7 @@
 </div>
 </div></section>
 
-<section class="biz biz--soft" id="vender" aria-labelledby="h-vender"><div class="wrap">
+<section class="biz biz--plain" id="vender" aria-labelledby="h-vender"><div class="wrap">
  <h2 id="h-vender">Con tienda en línea o sin ella</h2>
  <div class="ways">
   <article class="way">
@@ -118,7 +118,7 @@
  </div>
 </div></section>
 
-<section class="sec" id="panel" aria-labelledby="h-panel"><div class="wrap">
+<section class="sec sec--soft" id="panel" aria-labelledby="h-panel"><div class="wrap">
  <h2 id="h-panel">Todo lo cobrado, en un solo lugar</h2>
  <p class="lead">Sabes en todo momento qué se cobró, qué está en reintento y cuánto te toca recibir.</p>
  <div class="panel panel--line" aria-label="Ejemplo del panel del comercio">
@@ -162,7 +162,7 @@
  <p class="small">Montos de ejemplo, redondeados al centavo en cada cuota.</p>
 </div></section>
 
-<section class="sec sec--soft" id="reglas" aria-labelledby="h-reglas"><div class="wrap">
+<section class="sec" id="reglas" aria-labelledby="h-reglas"><div class="wrap">
  <h2 id="h-reglas">Reglas que ya están resueltas</h2>
  <ul class="rules">
   <li><h3>Si tu cliente deja de pagar</h3><p>Reintentamos <span data-c="reint">a los 2 y a los 5 días</span>. Si aun así no paga, le devolvemos lo que pagó del precio, descontado de lo que recibiste por ese plan, y te quedas con el producto o el boleto.</p></li>
@@ -174,7 +174,7 @@
  </ul>
 </div></section>
 
-<section class="sec" id="empezar" aria-labelledby="h-emp"><div class="wrap">
+<section class="sec sec--soft" id="empezar" aria-labelledby="h-emp"><div class="wrap">
  <h2 id="h-emp">De la firma a tu primera venta a cuotas</h2>
  <div class="start">
   <ol class="onb onb--v">
@@ -201,13 +201,13 @@
  </div>
 </div></section>
 
-<section class="sec sec--soft" id="preguntas" aria-labelledby="h-faq"><div class="wrap faqw">
+<section class="sec" id="preguntas" aria-labelledby="h-faq"><div class="wrap faqw">
  <div><h2 id="h-faq">Preguntas de comercios</h2><p class="lead">Lo que más nos preguntan antes de empezar.</p></div>
  <div class="ac-faq" id="faq" data-who="m"></div>
 </div></section>
 
 <section class="cta" aria-labelledby="h-cta"><div class="wrap cta__in">
- <img src="assets/sonrisa-azul.svg" alt="" class="cta__m">
+ <img src="assets/sonrisa-amarillo.svg" alt="" class="cta__m">
  <div><h2 id="h-cta">Vende a cuotas. Cobra a tiempo.</h2><p>Cuéntanos de tu negocio y te mostramos aCuotas con tus propios productos.</p></div>
  <div class="cta__b"><a class="ac-btn ac-btn--accent ac-btn--lg" href="#empezar">Quiero vender a cuotas</a><a class="ac-btn ac-btn--ghost ac-btn--lg ac-btn--plain" href="/comercio/">Panel de prueba</a></div>
 </div></section>

@@ -220,7 +220,7 @@ on('faq', e => {
 on('sol', form => {
   const msg = $('sol-msg'), btn = form.querySelector('button[type=submit]');
   const aviso = (t, err) => { msg.hidden = false; msg.textContent = t; if (err) msg.dataset.t = 'err'; else delete msg.dataset.t; };
-  const reglas = {tipo: v => !!v, nombre: v => v.length >= 3, negocio: v => v.length >= 2, correo: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), telefono: v => v.replace(/\D/g, '').length >= 7};
+  const reglas = {nombre: v => v.length >= 3, negocio: v => v.length >= 2, tipo: v => !!v, correo: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), telefono: v => v.replace(/\D/g, '').length >= 7};
   form.addEventListener('submit', e => { e.preventDefault();
     const d = {}; ['nombre', 'negocio', 'ruc', 'tipo', 'correo', 'telefono'].forEach(k => { d[k] = (form.elements[k].value || '').trim(); });
     const NOM = {tipo: 'qué vendes', nombre: 'tu nombre', negocio: 'el negocio', correo: 'el correo', telefono: 'el teléfono'}, malos = [];

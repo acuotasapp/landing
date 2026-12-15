@@ -506,3 +506,17 @@ p,li,dd{text-wrap:pretty}
 .start__card .ac-error{color:#7a0f0f;font-weight:600}
 .biz--soft{background:var(--surface-sunken,#f3f2ec)}
 .cta .ac-btn--ghost{color:#fff;border-color:#ffffffaa}
+/* Ciclo 3 */
+.biz--plain{background:var(--bg)}
+.sol .ac-field{scroll-margin-top:88px}
+.calc .ac-label,.calc legend{font:600 15px/20px var(--font-sans);text-transform:none;letter-spacing:0;color:inherit}
+@media (max-width:420px){.sol__btn{letter-spacing:.02em;padding-inline:16px;font-size:15px}}
+.price li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.price li::before{margin-right:0}
+.cs__pay{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--border)}
+.cs__pay-k{font:700 14px/18px var(--font-sans)}
+.cs__pay ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;margin:0;list-style:none}
+.cs__pay li{display:grid;gap:2px;padding:8px;border-radius:10px;background:var(--surface-sunken,#f3f2ec);font:700 14px/18px var(--font-sans)}
+.cs__pay li small{font:500 12px/16px var(--font-sans);color:var(--ink-secondary)}
+.cs__pay li.ok{background:#e1f4ec;color:#00603f}
+.cs__pay li.nx{background:#fff3c4}
