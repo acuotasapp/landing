@@ -92,7 +92,7 @@ on('calc', form => {
     servicio: 'Tú defines las cuotas y fechas de cada servicio.',
     suscripcion: 'Se cobra cada mes. La tarifa aplica a cada cobro del mes.'
   } : {
-    evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según cuántas semanas falten: la última se cobra ${C.ultima} días antes del evento, y tu boleto te llega al completar el plan.`,
+    evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas: la última se cobra ${C.ultima} días antes del evento, así que si falta poco caben menos. Lo ves antes de confirmar, y tu boleto te llega al completar el plan.`,
     producto: 'El comercio entrega cuando el plan lo indica. Puedes adelantar cuotas o pagar el saldo cuando quieras.',
     servicio: 'Ves todas las fechas de cobro antes de confirmar.',
     suscripcion: 'Las suscripciones no llevan cargo por servicio. Se cobran cada mes y las cancelas cuando quieras.'
@@ -191,7 +191,7 @@ const dots = s => `<span class="pdots" aria-hidden="true">${s.map(x => `<i class
 on('panel-rows', e => e.innerHTML = [
   ['Ana Gómez', 'Noche de Salsa en Vivo · VIP', 'Evento', ['p', 'n', ''], 'Cuota 2 · 15 ene', '$62.40'],
   ['Luis Herrera', 'Laptop 14 pulgadas', 'Producto', ['p', 'l', '', '', '', ''], 'Reintento · 17 dic', '$114.40'],
-  ['Marta Ríos', 'Curso de Inglés', 'Servicio', ['p', 'p', 'p'], 'Completo', '$312.00'],
+  ['Marta Ríos', 'Curso de Inglés', 'Servicio', ['p', 'p', 'p'], 'Completo · cuota 3', '$104.00'],
   ['Pedro Sanjur', 'Gimnasio · Mensual', 'Suscripción', ['p', 'p', 'p', 'n'], 'Próximo · 15 ene', '$29.00']
 ].map(r => `<div class="prow"><span><b>${r[0]}</b>${r[1]}</span><span>${r[2]}</span><span>${dots(r[3])} ${r[4]}</span><span class="prow__amt">${r[5]}</span></div>`).join(''));
 

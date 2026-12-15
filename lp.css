@@ -557,3 +557,12 @@ p,li,dd{text-wrap:pretty}
 .biz .ac-btn--ghost{color:var(--link);border-color:var(--border)}
 .calc .ac-label,.calc legend{font:600 15px/20px var(--font-sans);text-transform:none;letter-spacing:0;color:var(--ink)}
 .fin h2{text-align:left}
+/* Ciclo 4 */
+.fin__in{justify-content:space-between}
+.fin__t{display:flex;align-items:center;gap:24px;flex:1 1 360px}
+.fin__t p{color:#e3ecff;margin-top:6px}
+.biz .ac-btn--ghost{border-color:#7b84ad;color:var(--link)}
+.plan2__leg{margin:0;padding:12px 24px;border-bottom:1px solid var(--border);grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 18px}
+@media (max-width:520px){.plan2__leg{grid-template-columns:repeat(2,auto)}}
+.plan2__leg li{display:flex;align-items:center;gap:6px;font:var(--text-body-sm);color:var(--ink-secondary)}
+.plan2__leg svg{width:28px;height:auto;flex:none}

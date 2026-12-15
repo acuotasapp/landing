@@ -50,7 +50,7 @@ const states = (n, paid, late) => Array.from({length: n}, (_, k) => k < paid ? '
 
 on('hero-moods', e => e.innerHTML = moods(states(3, 1), '1 de 3 cuotas pagadas'));
 on('legend', e => e.innerHTML = [['paid', 'Pagada', 'Ya se cobró'], ['next', 'Próxima', 'La que sigue'], ['late', 'Vencida', 'No pasó el cobro'], ['todo', 'Programada', 'Aún no toca']]
-  .map(([s, t, d]) => `<li>${mood(s)}<span><b>${t}</b>${d}</span></li>`).join(''));
+  .map(([s, t, d]) => e.classList.contains('plan2__leg') ? `<li>${mood(s)}<span>${t}</span></li>` : `<li>${mood(s)}<span><b>${t}</b>${d}</span></li>`).join(''));
 on('line-demo', e => e.innerHTML = [
   ['Noche de Salsa en Vivo · VIP', '1 de 3 pagadas', states(3, 1)],
   ['Laptop 14 pulgadas', '2 de 6 · una vencida', states(6, 2, true)],
@@ -85,7 +85,7 @@ on('types', e => { const who = e.dataset.who === 'm' ? 'c' : 'b';
 on('calc', form => {
   const mode = form.dataset.mode, st = {type: 'evento', n: 3, p: 180};
   const NOTE = () => ({
-    evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas, según cuántas semanas falten: la última se cobra ${C.ultima} días antes del evento, y tu boleto te llega al completar el plan.`,
+    evento: `Hasta ${Math.max.apply(null, C.cuotas.evento || [4])} cuotas: la última se cobra ${C.ultima} días antes del evento, así que si falta poco caben menos. Lo ves antes de confirmar, y tu boleto te llega al completar el plan.`,
     producto: 'El comercio entrega cuando el plan lo indica. Puedes adelantar cuotas o pagar el saldo cuando quieras.',
     servicio: 'Ves todas las fechas de cobro antes de confirmar.',
     suscripcion: 'Las suscripciones no llevan cargo por servicio. Se cobran cada mes y las cancelas cuando quieras.'
