@@ -11,7 +11,7 @@ const usd = c => '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits:
 const ic = (n, cls) => `<svg class="ac-icon${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /* Servidor de aCuotas: window.ACUOTAS_API o el mismo origen. Si no responde, la página calcula sola (respaldo local). */
 const API = String(window.ACUOTAS_API || '').replace(/\/$/, '');
-const pedir = (metodo, ruta, cuerpo, cab) => { const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 4000);
+const pedir = (metodo, ruta, cuerpo, cab) => { if (window.ACUOTAS_ESTATICO) return Promise.reject(new Error('sin servidor')); const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 4000);
   const h = Object.assign({'Accept': 'application/json'}, cuerpo ? {'Content-Type': 'application/json'} : {}, cab || {});
   return fetch(API + ruta, {method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined, signal: ctl ? ctl.signal : undefined})
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error((j.error && j.error.mensaje) || 'Error ' + r.status); e.http = r.status; e.codigo = j.error && j.error.codigo; throw e; } return j; })

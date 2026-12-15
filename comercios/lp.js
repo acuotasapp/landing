@@ -13,7 +13,7 @@ const usd = c => '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits:
 const ic = (n, cls) => `<svg class="ac-icon${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /* Servidor de aCuotas: window.ACUOTAS_API o el mismo origen. Si no responde, la página calcula sola (respaldo local). */
 const API = String(window.ACUOTAS_API || '').replace(/\/$/, '');
-const pedir = (metodo, ruta, cuerpo, cab) => { const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 4000);
+const pedir = (metodo, ruta, cuerpo, cab) => { if (window.ACUOTAS_ESTATICO) return Promise.reject(new Error('sin servidor')); const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 4000);
   const h = Object.assign({'Accept': 'application/json'}, cuerpo ? {'Content-Type': 'application/json'} : {}, cab || {});
   return fetch(API + ruta, {method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined, signal: ctl ? ctl.signal : undefined})
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error((j.error && j.error.mensaje) || 'Error ' + r.status); e.http = r.status; e.codigo = j.error && j.error.codigo; throw e; } return j; })
@@ -221,6 +221,10 @@ on('sol', form => {
     const d = {}; ['nombre', 'negocio', 'ruc', 'tipo', 'correo', 'telefono'].forEach(k => { d[k] = (form.elements[k].value || '').trim(); });
     let malo = null; Object.keys(reglas).forEach(k => { const ok = reglas[k](d[k]); form.elements[k].setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !malo) malo = k; });
     if (malo) { aviso('Revisa los campos marcados: nombre, negocio, correo y teléfono son obligatorios.', 1); form.elements[malo].focus(); return; }
+    if (window.ACUOTAS_ESTATICO) { const K = window.ACUOTAS_CONTACTO || {}, txt = 'Hola, quiero vender a cuotas con aCuotas.\nNombre: ' + d.nombre + '\nNegocio: ' + d.negocio + (d.ruc ? '\nRUC: ' + d.ruc : '') + (d.tipo ? '\nQué vendo: ' + d.tipo : '') + '\nCorreo: ' + d.correo + '\nTeléfono: ' + d.telefono;
+      if (K.whatsapp) { window.open('https://wa.me/' + K.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(txt), '_blank', 'noopener'); form.classList.add('is-sent'); aviso('Abrimos WhatsApp con tus datos listos. Solo toca enviar.'); return; }
+      if (K.correo) { location.href = 'mailto:' + K.correo + '?subject=' + encodeURIComponent('Quiero vender a cuotas: ' + d.negocio) + '&body=' + encodeURIComponent(txt); aviso('Abrimos tu correo con tus datos listos. Solo toca enviar.'); return; }
+      aviso('Las solicitudes en línea abren muy pronto. Vuelve en unos días o escríbenos por nuestras redes.', 1); return; }
     btn.disabled = true; aviso('Enviando…');
     post('/v1/publico/solicitudes-comercio', {name: d.negocio, contacto: d.nombre, ruc: d.ruc, tipo_venta: d.tipo, correo: d.correo, telefono: d.telefono})
       .then(j => { form.classList.add('is-sent'); aviso((j && (j.mensaje || (Array.isArray(j.toast) && j.toast[1]))) || 'Recibimos tu solicitud. Te escribimos en 2 días hábiles para mostrarte aCuotas con tus productos.'); })
