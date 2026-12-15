@@ -208,7 +208,7 @@ const FAQ = () => ({
     ['¿Cuánto cuesta para mi negocio?', `Una tarifa del ${pc(T.fee)} % de cada cuota cobrada, más ITBMS sobre esa tarifa. Se factura cada mes. Puede ajustarse por contrato.`],
     ['¿Qué puedo vender a cuotas?', 'Boletos de eventos, productos, servicios y suscripciones. Cada uno tiene sus reglas de entrega y de cancelación.'],
     ['¿Necesito tienda en línea?', 'No. Puedes crear enlaces de plan desde tu panel y mandarlos por WhatsApp, correo o redes. Si tienes tienda, agregas el botón PÁGALO.'],
-    ['¿Qué pasa si un cliente deja de pagar?', `Reintentamos el cobro ${TXT.reint()} y le pedimos otro medio. Si el plan no se completa, se le devuelve lo abonado y, en un evento, el boleto vuelve a tu inventario ${C.corte} días antes para revenderlo.`],
+    ['¿Qué pasa si un cliente deja de pagar?', `Reintentamos el cobro ${TXT.reint()} y le pedimos otro medio. Si el plan no se completa, se le devuelve lo abonado, desde lo que ya recibiste por ese plan. Lo vendido, que aún no se entregó, sigue siendo tuyo y, en un evento, el boleto vuelve a tu inventario ${C.corte} días antes para revenderlo.`],
     ['¿Qué pasa si cancelo o pospongo un evento?', 'Si lo cancelas, se devuelve el 100 % a los compradores, cargo incluido. Si lo pospones, cada comprador elige mantener su plan o pedir su dinero en 30 días.'],
     ['¿Qué necesito para empezar?', 'La afiliación con tu banco para cobros sin el cliente presente, las credenciales de tu pasarela y el contrato con tu tarifa. Antes de activarte hacemos un cobro de prueba.'],
     ['¿Dónde veo lo que se ha cobrado?', 'En tu panel: cada plan, cada cuota, los cobros en reintento, tus facturas y la conciliación del mes.']]

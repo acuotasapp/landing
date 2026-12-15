@@ -472,3 +472,5 @@ svg[data-s="todo"]{fill:var(--installment-scheduled,#858BAE)}
 .calc__err{margin-top:6px;font:600 14px/20px var(--font-sans);color:var(--critical-text,#b3261e)}
 .tl .last i{background:var(--surface);border-color:var(--b)}.tl .nx i{background:var(--y);border-color:var(--y)}.start__card{margin-top:32px}
 .ex__nota{margin-top:10px;font:var(--text-body-sm);color:var(--ink-secondary)}.calc__err[data-t=info]{color:var(--ink-secondary)}
+
+.seg[hidden]{display:none!important}
