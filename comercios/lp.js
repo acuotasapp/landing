@@ -2,11 +2,11 @@
 const M = window.MOODS || {};
 const MAX = 8;
 /* Condiciones públicas. Respaldo local: las mismas que da GET /v1/publico/condiciones (solo lo del comprador). */
-const C = {cargo: 0.04, cuotas: {evento: [2, 3, 4], producto: [2, 3, 4, 6], servicio: [2, 3, 4, 6], suscripcion: []}, precio: {min: 5, max: 5000},
+const C = {cargo: 0.04, cuotas: {evento: [2, 3, 4], producto: [2, 3, 4, 5, 6], servicio: [2, 3, 4, 5, 6], suscripcion: []}, precio: {min: 5, max: 5000},
   aviso: [7, 2], reint: [2, 5], ultima: 37, corte: 30, gracia: 7, devol: 3, reemb: 3, fuente: 'local'};
 const T = {fee: 0.03, itbms: 0.07};
 /* Cuotas que puede ofrecer el comercio por tipo (el máximo del plan): GET /v1/publico/condiciones → tipos[k].maximos_que_ofrece_el_comercio. */
-const CM = {evento: [2, 3, 4], producto: [2, 3, 4, 6], servicio: [2, 3, 4, 6], suscripcion: []};
+const CM = {evento: [2, 3, 4], producto: [2, 3, 4, 5, 6], servicio: [2, 3, 4, 5, 6], suscripcion: []};
 const $ = id => document.getElementById(id);
 const on = (id, f) => { const e = $(id); if (e) f(e); };
 const usd = c => '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -122,7 +122,7 @@ on('calc', form => {
       if (num(k.tarifa_pct) != null) T.fee = k.tarifa_pct; if (num(k.itbms_pct) != null) T.itbms = k.itbms_pct; llenar();
       $('o-big').innerHTML = `${usd(neto)} <small>${sub ? 'neto al mes' : 'neto por cuota'}</small>`;
       $('o-dl').innerHTML = dl(sub || netoT == null ? [['Cobro del mes', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)]]
-        : [['Precio de cada cuota', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(netoT), 1]]);
+        : [['Cuota sin el cargo del 4 %', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(netoT), 1]]);
       return true; }
     const P = cents(num(r.precio) != null ? r.precio : st.p), cargo = cents(r.cargo), total = cents(r.total), cs = Array.isArray(r.cuotas) ? r.cuotas.map(x => cents(typeof x === 'object' ? (num(x.monto) != null ? x.monto : num(x.m) != null && num(x.cg) != null ? x.m + x.cg : x.m) : x)) : null;
     if (sub) { if (P == null) return false; $('o-big').innerHTML = `${usd(P)} <small>al mes</small>`;
@@ -148,7 +148,7 @@ on('calc', form => {
       const base = Math.floor(P / n), fee = Math.round(base * T.fee), itb = Math.round(fee * T.itbms), ult = P - base * (n - 1), feeU = Math.round(ult * T.fee), feeT = fee * (n - 1) + feeU, itbT = itb * (n - 1) + Math.round(feeU * T.itbms); /* la tarifa se congela en cada cobro: el neto del plan es la suma de cada cuota */
       $('o-big').innerHTML = `${usd(base - fee - itb)} <small>${sub ? 'neto al mes' : 'neto por cuota'}</small>`;
       $('o-dl').innerHTML = dl(sub ? [['Cobro del mes', usd(P)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)]]
-        : [['Precio de cada cuota', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(P - feeT - itbT), 1]]);
+        : [['Cuota sin el cargo del 4 %', usd(base)], [`Tarifa aCuotas, ${pc(T.fee)} %`, '−' + usd(fee)], [`ITBMS de la tarifa, ${pc(T.itbms)} %`, '−' + usd(itb)], ['Neto del plan completo', usd(P - feeT - itbT), 1]]);
       return;
     }
     const cargo = sub ? 0 : Math.round(P * C.cargo), total = P + cargo, q = Math.floor(total / n), qLast = total - q * (n - 1);
@@ -161,8 +161,8 @@ on('calc', form => {
     $('o-moods').innerHTML = moods(states(n, 0), n + ' cuotas, la primera se paga hoy');
     $('o-dl').innerHTML = dl([['Precio de contado', usd(P)], [`Cargo por servicio de cuotas, ${pc(C.cargo)} %`, usd(cargo)], ['Total de tu plan', usd(total), 1], ['Hoy pagas', 'Cuota 1 · ' + usd(q)]]);
   };
-  typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const antes = st.type === 'suscripcion', ahora = b.dataset.t === 'suscripcion';
-    if (antes !== ahora) { st.p = ahora ? 29 : 180; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); }
+  typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const ahora = b.dataset.t === 'suscripcion', EJ = {evento: [180, 3], producto: [660, 6], servicio: [300, 3], suscripcion: [29, 1]}[b.dataset.t];
+    if (!st.tocado && EJ) { st.p = EJ[0]; st.n = EJ[1]; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); }
     st.type = b.dataset.t; calc(); });
   nSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.n = +b.dataset.n; calc(); } });
   const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
@@ -171,8 +171,8 @@ on('calc', form => {
     if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
     avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
   $('c-range').min = C.precio.min; $('c-range').max = C.precio.max;
-  $('c-range').addEventListener('input', e => setP(+e.target.value, 'r'));
-  $('c-price').addEventListener('input', e => { if (e.target.value !== '') setP(e.target.value, 'i'); });
+  $('c-range').addEventListener('input', e => { st.tocado = true; setP(+e.target.value, 'r'); });
+  $('c-price').addEventListener('input', e => { st.tocado = true; if (e.target.value !== '') setP(e.target.value, 'i'); });
   $('c-price').addEventListener('change', e => setP(e.target.value));
   calc(); repintar.push(calc);
 });

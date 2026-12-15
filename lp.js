@@ -2,7 +2,7 @@
 const M = window.MOODS || {};
 const MAX = 8;
 /* Condiciones públicas. Respaldo local: las mismas que da GET /v1/publico/condiciones (solo lo del comprador). */
-const C = {cargo: 0.04, cuotas: {evento: [2, 3, 4], producto: [2, 3, 4, 6], servicio: [2, 3, 4, 6], suscripcion: []}, precio: {min: 5, max: 5000},
+const C = {cargo: 0.04, cuotas: {evento: [2, 3, 4], producto: [2, 3, 4, 5, 6], servicio: [2, 3, 4, 5, 6], suscripcion: []}, precio: {min: 5, max: 5000},
   aviso: [7, 2], reint: [2, 5], ultima: 37, corte: 30, gracia: 7, devol: 3, reemb: 3, fuente: 'local'};
 
 const $ = id => document.getElementById(id);
@@ -140,8 +140,8 @@ on('calc', form => {
     $('o-moods').innerHTML = moods(states(n, 0), n + ' cuotas, la primera se paga hoy');
     $('o-dl').innerHTML = dl([['Precio de contado', usd(P)], [`Cargo por servicio de cuotas, ${pc(C.cargo)} %`, usd(cargo)], ['Total de tu plan', usd(total), 1], ['Hoy pagas', 'Cuota 1 · ' + usd(q)]]);
   };
-  typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const antes = st.type === 'suscripcion', ahora = b.dataset.t === 'suscripcion';
-    if (antes !== ahora) { st.p = ahora ? 29 : 180; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); }
+  typeSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const ahora = b.dataset.t === 'suscripcion', EJ = {evento: [180, 3], producto: [660, 6], servicio: [300, 3], suscripcion: [29, 1]}[b.dataset.t];
+    if (!st.tocado && EJ) { st.p = EJ[0]; st.n = EJ[1]; $('c-price').value = st.p; $('c-range').value = st.p; avisoP(''); }
     st.type = b.dataset.t; const nota = $('calc-nota'); if (nota) nota.hidden = ahora; calc(); });
   nSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.n = +b.dataset.n; calc(); } });
   const leer = t => { t = String(t).trim().replace(/^\$\s*/, ''); if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
@@ -150,8 +150,8 @@ on('calc', form => {
     if (!(x >= lo && x <= hi)) { avisoP(`Escribe un precio entre ${usd(lo * 100)} y ${usd(hi * 100)}.`); if (from !== 'i') { st.p = isNaN(x) ? st.p : Math.max(lo, Math.min(hi, x)); $('c-price').value = st.p; $('c-range').value = st.p; avisoP(`Ajustamos el precio a ${usd(Math.round(st.p * 100))}.`, 1); calc(); } return; }
     avisoP(''); st.p = Math.round(x * 100) / 100; if (from !== 'i') $('c-price').value = st.p; if (from !== 'r') $('c-range').value = st.p; calc(); };
   $('c-range').min = C.precio.min; $('c-range').max = C.precio.max;
-  $('c-range').addEventListener('input', e => setP(+e.target.value, 'r'));
-  $('c-price').addEventListener('input', e => { if (e.target.value !== '') setP(e.target.value, 'i'); });
+  $('c-range').addEventListener('input', e => { st.tocado = true; setP(+e.target.value, 'r'); });
+  $('c-price').addEventListener('input', e => { st.tocado = true; if (e.target.value !== '') setP(e.target.value, 'i'); });
   $('c-price').addEventListener('change', e => setP(e.target.value));
   calc(); repintar.push(calc);
 });
