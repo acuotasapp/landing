@@ -195,50 +195,8 @@ on('panel-rows', e => e.innerHTML = [
   ['Pedro Sanjur', 'Gimnasio · Mensual', 'Suscripción', ['p', 'p', 'p', 'n'], 'Próximo · 15 ene', '$29.00']
 ].map(r => `<div class="prow"><span><b>${r[0]}</b>${r[1]}</span><span>${r[2]}</span><span>${dots(r[3])} ${r[4]}</span><span class="prow__amt">${r[5]}</span></div>`).join(''));
 
-/* Preguntas */
-const FAQ = () => ({
-  b: [['¿aCuotas me presta dinero?', 'No. aCuotas gestiona el cobro de tus cuotas para el comercio donde compras. Ves el total exacto antes de confirmar, sin papeleo.'],
-    ['¿Dónde encuentro aCuotas?', 'En las tiendas que muestran el botón PÁGALO al pagar, o en el enlace de plan que te manda el vendedor por WhatsApp o correo.'],
-    ['¿Cuánto cuesta?', `Un cargo por servicio de cuotas del ${pc(C.cargo)} % del precio, repartido en partes iguales entre tus cuotas. Lo ves antes de confirmar. Las suscripciones no lo llevan.`],
-    ['¿Cuándo recibo lo que compré?', 'Tu plan te lo dice antes de confirmar. Un boleto, por ejemplo, te llega al completar las cuotas.'],
-    ['¿Con qué puedo pagar?', 'Tus cuotas se cobran a tu tarjeta, y puedes cambiarla desde tu plan. Si quieres adelantar, abonas con tarjeta o con Yappy.'],
-    ['¿Qué pasa si no se puede cobrar una cuota?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día. Si el plan no se completa, te devolvemos lo que pagaste del precio y solo nos quedamos con la parte del cargo de las cuotas ya cobradas.`],
-    ['¿Puedo pagar antes?', 'Sí. Desde «Mis planes» pagas una cuota antes, abonas lo que quieras (con tarjeta o con Yappy) o pagas el saldo completo.'],
-    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos y entras a «Mis planes», sin contraseñas.']],
-  m: [['¿aCuotas le presta a mis clientes?', 'No. Tu cliente paga en cuotas lo que te compra, y aCuotas cobra cada cuota en su fecha. El dinero entra directo a tu cuenta, y aCuotas no presta dinero.'],
-    ['¿Qué necesito para empezar?', 'Tu cuenta comercial con el banco y el contrato con tu tarifa. Te guiamos para conectarla y, antes de activarte, hacemos un cobro de prueba.'],
-    ['¿Dónde veo lo que se ha cobrado?', 'En tu panel: cada plan, cada cuota, los cobros en reintento, tus facturas y la conciliación del mes.'],
-    ['¿Puedo cambiar los días de aviso o las cuotas que ofrezco?', 'Sí. Desde tu panel eliges cuántas cuotas ofreces en cada producto y qué días antes del cobro avisamos a tus clientes.']]
-});
-on('faq', e => {
-  const k = e.dataset.who || 'b';
-  const pintar = () => { const abiertas = [...e.querySelectorAll('details')].map(d => d.open);
-    e.innerHTML = FAQ()[k].map((q, i) => `<details${(abiertas.length ? abiertas[i] : !i) ? ' open' : ''}><summary>${q[0]}${ic('chevron-down', 'ac-icon--sm')}</summary><p>${q[1]}</p></details>`).join(''); };
-  pintar(); repintar.push(pintar);
-});
-
-on('sol', form => {
-  const msg = $('sol-msg'), btn = form.querySelector('button[type=submit]');
-  const aviso = (t, err) => { msg.hidden = false; msg.textContent = t; if (err) msg.dataset.t = 'err'; else delete msg.dataset.t; };
-  const reglas = {nombre: v => v.length >= 3, negocio: v => v.length >= 2, tipo: v => !!v, correo: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), telefono: v => v.replace(/\D/g, '').length >= 7};
-  form.addEventListener('submit', e => { e.preventDefault();
-    const d = {}; ['nombre', 'negocio', 'ruc', 'tipo', 'correo', 'telefono'].forEach(k => { d[k] = (form.elements[k].value || '').trim(); });
-    const NOM = {tipo: 'qué vendes', nombre: 'tu nombre', negocio: 'el negocio', correo: 'el correo', telefono: 'el teléfono'}, malos = [];
-    Object.keys(reglas).forEach(k => { const ok = reglas[k](d[k]), el = form.elements[k], er = document.getElementById('s-' + (k === 'telefono' ? 'tel' : k) + '-e'); el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (er) er.hidden = ok; if (!ok) malos.push(k); });
-    if (malos.length) { aviso('Revisa ' + malos.map(k => NOM[k]).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.', 1); form.elements[malos[0]].focus(); return; }
-    if (window.ACUOTAS_ESTATICO) { const K = window.ACUOTAS_CONTACTO || {}, txt = 'Hola, quiero vender a cuotas con aCuotas.\nNombre: ' + d.nombre + '\nNegocio: ' + d.negocio + (d.ruc ? '\nRUC: ' + d.ruc : '') + (d.tipo ? '\nQué vendo: ' + d.tipo : '') + '\nCorreo: ' + d.correo + '\nTeléfono: ' + d.telefono;
-      if (K.whatsapp) { window.open('https://wa.me/' + K.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(txt), '_blank', 'noopener'); form.classList.add('is-sent'); aviso('Abrimos WhatsApp con tus datos listos. Solo toca enviar.'); return; }
-      if (K.correo) { location.href = 'mailto:' + K.correo + '?subject=' + encodeURIComponent('Quiero vender a cuotas: ' + d.negocio) + '&body=' + encodeURIComponent(txt); aviso('Abrimos tu correo con tus datos listos. Solo toca enviar.'); return; }
-      aviso('Recibimos tus datos en esta página, pero el envío en línea todavía no está activo. Muy pronto podrás mandarlos desde aquí.', 1); return; }
-    btn.disabled = true; aviso('Enviando…');
-    post('/v1/publico/solicitudes-comercio', {name: d.negocio, contacto: d.nombre, ruc: d.ruc, tipo_venta: d.tipo, correo: d.correo, telefono: d.telefono})
-      .then(j => { form.classList.add('is-sent'); aviso((j && (j.mensaje || (Array.isArray(j.toast) && j.toast[1]))) || 'Recibimos tu solicitud. Te escribimos en 2 días hábiles para mostrarte aCuotas con tus productos.'); })
-      .catch(er => { btn.disabled = false; aviso(er && er.http ? er.message : 'No pudimos enviarla. Revisa tu conexión e inténtalo otra vez.', 1); });
-  });
-});
-
 /* Contenido como datos, para quien lo implemente */
-window.ACUOTAS_CONTENIDO = {get tipos() { return TYPES(); }, get preguntas() { return FAQ(); }, condiciones: C};
+window.ACUOTAS_CONTENIDO = {get tipos() { return TYPES(); }, condiciones: C};
 
 /* Condiciones del servidor (GET /v1/publico/condiciones). Si no responde, quedan las de respaldo. */
 llenar();
@@ -268,12 +226,6 @@ on('top', top => {
   document.addEventListener('click', e => { if (top.classList.contains('is-open') && !top.contains(e.target)) setOpen(false); });
 });
 }
-
-/* Precarga de la demo (motor en el navegador) cuando el visitante se acerca a un botón que lleva a ella. */
-(() => { let hecho = false; const pre = () => { const c = navigator.connection; if (hecho || (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')))) return; hecho = true;
-  ['/demo/py/pyodide.asm.wasm', '/demo/py/python_stdlib.zip', '/demo/py/pyodide.asm.mjs', '/demo/py/pyodide.mjs', '/demo/py/acuotas.zip', '/demo/app.js'].forEach(h => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); }); };
-  document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"], a[href="/mis-planes/"], a[href="/comercio/"]')) pre(); }, {passive: true});
-  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"]')) pre(); }); })();
 
 /* Productos: en pantallas chicas, una pestaña a la vez */
 (() => { const nav = document.querySelector('.prtabs'), cont = document.querySelector('.prs'); if (!nav || !cont) return;

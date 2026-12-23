@@ -172,26 +172,8 @@ on('panel-rows', e => e.innerHTML = [
   ['Pedro Sanjur', 'Gimnasio · Mensual', 'Suscripción', ['p', 'p', 'p', 'n'], 'Próximo · 15 ene', '$29.00']
 ].map(r => `<div class="prow"><span><b>${r[0]}</b>${r[1]}</span><span>${r[2]}</span><span>${dots(r[3])} ${r[4]}</span><span class="prow__amt">${r[5]}</span></div>`).join(''));
 
-/* Preguntas */
-const FAQ = () => ({
-  b: [['¿aCuotas me presta dinero?', 'No. aCuotas cobra tus cuotas para el comercio donde compras. No hay préstamo ni papeleo, y ves el total exacto antes de confirmar.'],
-    ['¿Qué pasa si un cobro no pasa?', `Te avisamos y reintentamos ${TXT.reint()}. Tienes ${C.gracia} días para ponerte al día o cambiar de tarjeta desde tu plan.`],
-    ['¿Y si cancelo o el plan no se completa?', `Te devolvemos lo que pagaste del precio, en dinero y a la misma tarjeta. Solo nos quedamos con el cargo de las cuotas ya cobradas. En los primeros ${C.devol} días hábiles, te devolvemos todo. ¿Un reclamo? Escríbenos desde tu plan; esto no limita tu derecho a acudir a la ACODECO.`],
-    ['¿Y si se cancela o se pospone el evento?', 'Si se cancela, te devolvemos el 100 %, cargo incluido. Si se pospone, mantienes tu plan con la nueva fecha o pides el 100 % en los siguientes 30 días.'],
-    ['¿Cuándo recibo lo que compré?', 'Tu plan te lo dice antes de confirmar. Un boleto, por ejemplo, te llega al completar las cuotas.'],
-    ['¿Cómo entro a ver mis planes?', 'Con el correo o el celular con que compraste. Te enviamos un código de 6 dígitos, sin contraseñas.']],
-});
-on('faq', e => {
-  const k = e.dataset.who || 'b';
-  const pintar = () => { const abiertas = [...e.querySelectorAll('details')].map(d => d.open);
-    e.innerHTML = FAQ()[k].map((q, i) => `<details${(abiertas.length ? abiertas[i] : !i) ? ' open' : ''}><summary>${q[0]}${ic('chevron-down', 'ac-icon--sm')}</summary><p>${q[1]}</p></details>`).join(''); };
-  pintar(); repintar.push(pintar);
-});
-
-
-
 /* Contenido como datos, para quien lo implemente */
-window.ACUOTAS_CONTENIDO = {get tipos() { return TYPES(); }, get preguntas() { return FAQ(); }, condiciones: C};
+window.ACUOTAS_CONTENIDO = {get tipos() { return TYPES(); }, condiciones: C};
 
 /* Condiciones del servidor (GET /v1/publico/condiciones). Si no responde, quedan las de respaldo. */
 llenar();
@@ -221,9 +203,3 @@ on('top', top => {
   document.addEventListener('click', e => { if (top.classList.contains('is-open') && !top.contains(e.target)) setOpen(false); });
 });
 }
-
-/* Precarga de la demo (motor en el navegador) cuando el visitante se acerca a un botón que lleva a ella. */
-(() => { let hecho = false; const pre = () => { const c = navigator.connection; if (hecho || (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')))) return; hecho = true;
-  ['/demo/py/pyodide.asm.wasm', '/demo/py/python_stdlib.zip', '/demo/py/pyodide.asm.mjs', '/demo/py/pyodide.mjs', '/demo/py/acuotas.zip', '/demo/app.js'].forEach(h => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); }); };
-  document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"], a[href="/mis-planes/"], a[href="/comercio/"]')) pre(); }, {passive: true});
-  document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('a[data-demo], a[href^="/demo/"]')) pre(); }); })();

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /demo/
-Sitemap: https://acuotasapp.com/sitemap.xml
+Sitemap: https://acuotas.app/sitemap.xml

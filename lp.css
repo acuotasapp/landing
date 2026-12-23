@@ -576,3 +576,12 @@ p,li,dd{text-wrap:pretty}
 .plan2 .ldrow__h b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plan2 .ldrow__h span{flex:none}
 @media (max-width:520px){.plan2 .line__demo{padding:18px}.plan2 .line__demo .ac-moods svg{flex-basis:34px;width:34px}.plan2 .line__demo .ac-moods__link{flex-basis:8px;margin:0 2px}.plan2__h{padding:16px 18px}.plan2__leg{padding:12px 18px}}
+
+/* Formulario de contacto: mismas reglas que en comercios/lp.css */
+.sol .ac-error{display:flex;gap:6px;margin-top:6px;font:var(--text-body-sm);color:var(--critical,#c4321c)}
+.sol .ac-error[hidden]{display:none}
+.sol .ac-help{display:block;margin-top:6px;font:var(--text-body-sm);color:var(--ink-secondary)}
+.start__card .ac-error{color:#7a0f0f;font-weight:600}
+.sol .ac-field{scroll-margin-top:88px}
+@media (max-width:420px){.sol__btn{letter-spacing:.02em;padding-inline:16px;font-size:15px}}
+.sol .ac-label{font:600 15px/20px var(--font-sans);text-transform:none;letter-spacing:0}
