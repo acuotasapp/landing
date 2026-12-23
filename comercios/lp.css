@@ -539,3 +539,7 @@ p,li,dd{text-wrap:pretty}
 .cs__leg i.cs-c{outline-color:#0058c7}
 .ab__chip{background:var(--primary-subtle);color:#0058c7}
 .ab__row small b{color:#0058c7}
+
+/* El botón de la cabecera no se encoge: el texto no se sale del borde */
+.top__cta,.top__menu{flex:none}
+@media (max-width:440px){.top{gap:8px}.top__cta{margin-right:0;padding:0 12px}}

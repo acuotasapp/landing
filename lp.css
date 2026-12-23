@@ -534,7 +534,9 @@ p,li,dd{text-wrap:pretty}
 .fin h2{font:var(--text-h2)}
 .biz h2{display:flex;align-items:center;gap:10px;color:#fff}
 .biz h2 .ac-icon{width:28px;height:28px;color:var(--y,#ffd21f)}
-.top__cta{min-height:44px;font-size:14px}
+.top__cta{flex:none;min-height:44px;font-size:14px}
+.top__menu{flex:none}
+@media (max-width:440px){.top{gap:8px}.top__cta{margin-right:0}}
 .foot ul{gap:0}
 .foot a{min-height:36px}
 @media (max-width:719px){.calc__side{order:-1}}
